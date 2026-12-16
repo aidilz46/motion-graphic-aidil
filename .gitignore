@@ -1,0 +1,4 @@
+# HyperFrames local state and outputs
+harumanis/.hyperframes/
+harumanis/renders/
+node_modules/

@@ -1,0 +1,205 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: italic;
+      font-weight: 400;
+      src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-ground, #f3ecdd);
+    }
+    /* Footage window (reference's UI-card grammar). The real interview clip goes in #oth-media. */
+    #oth-card {
+      position: absolute;
+      left: 108px;
+      top: 150px;
+      width: 864px;
+      height: 500px;
+      border: 4px solid var(--color-ink, #1f2a1c);
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--color-dark, #1e2a1b);
+      box-shadow: 10px 12px 0 var(--color-ink, #1f2a1c);
+    }
+    #oth-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 54px;
+      background: var(--color-ink, #1f2a1c);
+      border-bottom: 3px solid #0f160d;
+    }
+    .oth-dot {
+      position: absolute;
+      top: 19px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+    }
+    #oth-bar-label {
+      position: absolute;
+      left: 110px;
+      top: 15px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      color: rgba(243, 236, 221, 0.85);
+    }
+    #oth-bar-rec {
+      position: absolute;
+      right: 22px;
+      top: 15px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      color: #f2614a;
+    }
+    #oth-media {
+      position: absolute;
+      left: 0;
+      top: 54px;
+      width: 100%;
+      height: 446px;
+      background: repeating-linear-gradient(135deg, #24321f 0 22px, #1e2a1b 22px 44px);
+    }
+    #oth-ph {
+      position: absolute;
+      left: 0;
+      top: 120px;
+      width: 100%;
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.12em;
+      color: rgba(243, 236, 221, 0.6);
+    }
+    #oth-ph-icon {
+      display: block;
+      margin: 0 auto 18px;
+      width: 120px;
+      height: 120px;
+    }
+    #oth-accent {
+      position: absolute;
+      left: 108px;
+      top: 700px;
+      width: 72px;
+      height: 10px;
+      border-radius: 5px;
+      background: var(--color-accent, #f29a2e);
+    }
+    #oth-name {
+      position: absolute;
+      left: 108px;
+      top: 724px;
+      width: 864px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 112px;
+      line-height: 0.93;
+      letter-spacing: -0.035em;
+      color: var(--color-ink, #1f2a1c);
+      white-space: nowrap;
+    }
+    .oth-ch {
+      display: inline-block;
+    }
+    #oth-role {
+      position: absolute;
+      left: 108px;
+      top: 950px;
+      width: 864px;
+      font-family: "Inter", sans-serif;
+      font-weight: 600;
+      font-size: 32px;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: rgba(31, 42, 28, 0.82);
+    }
+    #oth-quote {
+      position: absolute;
+      left: 108px;
+      top: 1046px;
+      width: 864px;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 74px;
+      line-height: 1.02;
+      color: var(--color-ink, #1f2a1c);
+    }
+    .oth-qw {
+      display: inline-block;
+      position: relative;
+    }
+    #oth-hl-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    #oth-hl {
+      position: absolute;
+      left: -6px;
+      right: -8px;
+      top: 18px;
+      bottom: 4px;
+      background: #f7c948;
+      border-radius: 6px;
+      z-index: 0;
+    }
+    #oth-hl-text {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+  <div id="root" data-composition-id="othman" data-width="1080" data-height="1350">
+    <div id="oth-card">
+      <div id="oth-bar" data-layout-ignore>
+        <div class="oth-dot" style="left: 22px; background: #f2614a"></div>
+        <div class="oth-dot" style="left: 48px; background: #f7c948"></div>
+        <div class="oth-dot" style="left: 74px; background: #8db043"></div>
+        <div id="oth-bar-label">TEMU BUAL</div>
+        <div id="oth-bar-rec">● REC</div>
+      </div>
+      <!-- PLACEHOLDER: replace this div's contents with the trimmed interview <video> once the raw footage is supplied. -->
+      <div id="oth-media" data-hold="true">
+        <div id="oth-ph">
+          <svg id="oth-ph-icon" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="44" r="22" stroke="rgba(243,236,221,0.55)" stroke-width="5" />
+            <path d="M18 108 C 22 80, 40 70, 60 70 C 80 70, 98 80, 102 108" stroke="rgba(243,236,221,0.55)" stroke-width="5" stroke-linecap="round" />
+          </svg>
+          FOOTAGE TEMU BUAL DI SINI
+        </div>
+      </div>
+    </div>
+
+    <div id="oth-accent"></div>
+    <div id="oth-name" aria-label="OTHMAN BIN ISMAIL"><span class="oth-ch">O</span><span class="oth-ch">T</span><span class="oth-ch">H</span><span class="oth-ch">M</span><span class="oth-ch">A</span><span class="oth-ch">N</span><br /><span class="oth-ch">B</span><span class="oth-ch">I</span><span class="oth-ch">N</span><span class="oth-ch">&nbsp;</span><span class="oth-ch">I</span><span class="oth-ch">S</span><span class="oth-ch">M</span><span class="oth-ch">A</span><span class="oth-ch">I</span><span class="oth-ch">L</span></div>
+    <div id="oth-role">Pengerusi Persatuan Pengusaha<br />Harumanis Kedah</div>
+    <div id="oth-quote"><span class="oth-qw">“Mampu</span> <span class="oth-qw">beri</span><br /><span id="oth-hl-wrap"><span id="oth-hl"></span><span id="oth-hl-text"><span class="oth-qw">pulangan</span> <span class="oth-qw">berganda”</span></span></span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const B = 60 / 112;
+      // Card arrives from the right (whip continuation), sharpening.
+      tl.fromTo("#oth-card", { x: 380, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, 0);
+      // Name: letter by letter on beat 1, then held dead still.
+      tl.fromTo("#oth-accent", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, B * 1 - 0.1);
+      tl.fromTo("#oth-name .oth-ch", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out", stagger: 0.035 }, B * 1);
+      tl.fromTo("#oth-role", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, B * 2);
+      // Quote: one second after the name (beat 3), word by word, then the highlighter sweep.
+      tl.fromTo("#oth-quote .oth-qw", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, B * 3);
+      tl.fromTo("#oth-hl", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, B * 3 + 0.4);
+      // Exit before the drop: blur swap, the ground holds.
+      tl.to(["#oth-card", "#oth-accent", "#oth-name", "#oth-role", "#oth-quote"], { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 8.3);
+      window.__timelines["othman"] = tl;
+    })();
+  </script>
+</template>

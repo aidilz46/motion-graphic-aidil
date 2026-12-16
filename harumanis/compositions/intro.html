@@ -1,0 +1,184 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: italic;
+      font-weight: 400;
+      src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-ground, #f3ecdd);
+    }
+    .in-title {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    #in-t1 {
+      top: 170px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 92px;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      color: var(--color-ink, #1f2a1c);
+    }
+    #in-t2 {
+      top: 272px;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 82px;
+      line-height: 1;
+      color: var(--color-accent-deep, #d0640c);
+    }
+    .in-w {
+      display: inline-block;
+    }
+    #in-aroma {
+      position: absolute;
+      left: 390px;
+      top: 372px;
+      width: 300px;
+      height: 120px;
+    }
+    #in-mango {
+      position: absolute;
+      left: 350px;
+      top: 470px;
+      width: 380px;
+      height: 418px;
+    }
+    #in-lines {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1350px;
+    }
+    .in-call {
+      position: absolute;
+      width: 300px;
+    }
+    #in-call-l {
+      left: 108px;
+      top: 905px;
+    }
+    #in-call-r {
+      left: 652px;
+      top: 500px;
+      width: 320px;
+      text-align: right;
+    }
+    .in-call-k {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.12em;
+      color: var(--color-accent-deep, #d0640c);
+    }
+    .in-call-v {
+      margin-top: 6px;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 44px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--color-ink, #1f2a1c);
+    }
+    #in-flood {
+      position: absolute;
+      inset: 0;
+      background: var(--color-flood, #f5a93b);
+      opacity: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1350">
+    <div id="in-t1" class="in-title"><span class="in-w" id="in-t1a">Harumanis</span> <span class="in-w" id="in-t1b">D'Aman</span></div>
+    <div id="in-t2" class="in-title"><span class="in-w" id="in-t2w">mangga harum dari Kedah.</span></div>
+
+    <svg id="in-aroma" viewBox="0 0 300 120" fill="none" data-layout-ignore>
+      <path class="in-aroma-p" pathLength="1" d="M90 115 C 70 90, 110 70, 90 45 C 72 22, 104 10, 96 -5" stroke="#F29A2E" stroke-width="7" stroke-linecap="round" />
+      <path class="in-aroma-p" pathLength="1" d="M150 110 C 130 85, 170 65, 150 40 C 132 17, 164 5, 156 -10" stroke="#F29A2E" stroke-width="7" stroke-linecap="round" />
+      <path class="in-aroma-p" pathLength="1" d="M210 115 C 190 90, 230 70, 210 45 C 192 22, 224 10, 216 -5" stroke="#F29A2E" stroke-width="7" stroke-linecap="round" />
+    </svg>
+
+    <svg id="in-mango" viewBox="0 0 400 440" data-layout-ignore>
+      <defs>
+        <linearGradient id="in-skin" x1="0.85" y1="0.1" x2="0.15" y2="0.95">
+          <stop offset="0" stop-color="#F7C948" />
+          <stop offset="0.55" stop-color="#C9C64A" />
+          <stop offset="1" stop-color="#7FA23C" />
+        </linearGradient>
+        <radialGradient id="in-blush" cx="0.72" cy="0.3" r="0.45">
+          <stop offset="0" stop-color="#F29A2E" stop-opacity="0.85" />
+          <stop offset="1" stop-color="#F29A2E" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g id="in-mango-g">
+        <path id="in-body-fill" d="M200 70 C 292 60, 362 140, 356 248 C 350 356, 270 424, 182 414 C 100 404, 44 336, 54 246 C 62 176, 110 128, 150 102 C 168 90, 180 74, 200 70 Z" fill="url(#in-skin)" />
+        <path id="in-body-blush" d="M200 70 C 292 60, 362 140, 356 248 C 350 356, 270 424, 182 414 C 100 404, 44 336, 54 246 C 62 176, 110 128, 150 102 C 168 90, 180 74, 200 70 Z" fill="url(#in-blush)" />
+        <ellipse id="in-shine" cx="270" cy="170" rx="26" ry="48" transform="rotate(-28 270 170)" fill="#FFFFFF" opacity="0.4" />
+        <path id="in-body-line" pathLength="1" d="M200 70 C 292 60, 362 140, 356 248 C 350 356, 270 424, 182 414 C 100 404, 44 336, 54 246 C 62 176, 110 128, 150 102 C 168 90, 180 74, 200 70 Z" fill="none" stroke="#1F2A1C" stroke-width="8" stroke-linejoin="round" />
+        <path id="in-stem" pathLength="1" d="M200 72 C 202 58, 204 46, 210 34" fill="none" stroke="#1F2A1C" stroke-width="8" stroke-linecap="round" />
+        <path id="in-leaf" d="M210 40 C 245 6, 312 4, 346 26 C 312 56, 252 66, 210 40 Z" fill="#5E7F35" stroke="#1F2A1C" stroke-width="7" stroke-linejoin="round" />
+        <path id="in-leaf-rib" pathLength="1" d="M214 40 C 258 34, 300 28, 338 27" fill="none" stroke="#1F2A1C" stroke-width="4" stroke-linecap="round" />
+      </g>
+    </svg>
+
+    <svg id="in-lines" viewBox="0 0 1080 1350" fill="none" data-layout-ignore>
+      <path id="in-lead-l" pathLength="1" d="M200 895 L 300 895 L 418 808" stroke="#1F2A1C" stroke-width="3" />
+      <circle id="in-dot-l" cx="418" cy="808" r="9" fill="#F29A2E" stroke="#1F2A1C" stroke-width="3" />
+      <path id="in-lead-r" pathLength="1" d="M900 664 L 800 664 L 690 700" stroke="#1F2A1C" stroke-width="3" />
+      <circle id="in-dot-r" cx="690" cy="700" r="9" fill="#F29A2E" stroke="#1F2A1C" stroke-width="3" />
+    </svg>
+
+    <div id="in-call-l" class="in-call">
+      <div class="in-call-k">PERMINTAAN</div>
+      <div class="in-call-v">Tinggi.</div>
+    </div>
+    <div id="in-call-r" class="in-call">
+      <div class="in-call-k">BEKALAN</div>
+      <div class="in-call-v">Buah tak cukup.</div>
+    </div>
+
+    <div id="in-flood"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const B = 60 / 112;
+      // Title: per word blur-in, then the serif line.
+      tl.fromTo("#in-t1a", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.0);
+      tl.fromTo("#in-t1b", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.09);
+      tl.fromTo("#in-t2w", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, B * 1);
+      // Mango draws itself like the reference's glass, then fills.
+      tl.fromTo("#in-body-line", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 0.3);
+      tl.fromTo("#in-stem", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.2, ease: "power2.out" }, 0.9);
+      tl.fromTo("#in-leaf", { scale: 0, transformOrigin: "210px 40px" }, { scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 1.0);
+      tl.fromTo("#in-leaf-rib", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, 1.2);
+      tl.fromTo(["#in-body-fill", "#in-body-blush"], { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 0.85);
+      tl.fromTo("#in-shine", { opacity: 0 }, { opacity: 0.4, duration: 0.3, ease: "power2.out" }, 1.25);
+      // Aroma lines ("harum") rise.
+      tl.fromTo(".in-aroma-p", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.out", stagger: 0.1 }, 1.4);
+      // Callouts land on the beat with their leader lines.
+      tl.fromTo("#in-lead-l", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, B * 4 - 0.15);
+      tl.fromTo("#in-dot-l", { scale: 0, transformOrigin: "418px 808px" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, B * 4 - 0.2);
+      tl.fromTo("#in-call-l", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, B * 4);
+      tl.fromTo("#in-lead-r", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, B * 6 - 0.15);
+      tl.fromTo("#in-dot-r", { scale: 0, transformOrigin: "690px 700px" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, B * 6 - 0.2);
+      tl.fromTo("#in-call-r", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, B * 6);
+      // Exit: the mango becomes the world (grows past the frame, colour floods).
+      const X = 4.36;
+      tl.to(["#in-t1", "#in-t2", "#in-call-l", "#in-call-r", "#in-lines", "#in-aroma"], { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, X);
+      tl.to(["#in-body-line", "#in-stem", "#in-leaf", "#in-leaf-rib", "#in-shine"], { opacity: 0, duration: 0.15, ease: "power2.in" }, X);
+      tl.to("#in-mango", { scale: 7, transformOrigin: "50% 56%", duration: 0.46, ease: "power3.in" }, X);
+      tl.to("#in-flood", { opacity: 1, duration: 0.14, ease: "power2.inOut" }, 4.66);
+      window.__timelines["intro"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,92 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #ch-wrap {
+      position: absolute;
+      inset: 0;
+      color: #f3ecdd;
+    }
+    .ch-corner {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-color: currentColor;
+      border-style: solid;
+      border-width: 0;
+      opacity: 0.7;
+    }
+    #ch-tl { left: 28px; top: 28px; border-left-width: 3px; border-top-width: 3px; }
+    #ch-tr { right: 28px; top: 28px; border-right-width: 3px; border-top-width: 3px; }
+    #ch-bl { left: 28px; bottom: 28px; border-left-width: 3px; border-bottom-width: 3px; }
+    #ch-br { right: 28px; bottom: 28px; border-right-width: 3px; border-bottom-width: 3px; }
+    .ch-label {
+      position: absolute;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+      opacity: 0.8;
+    }
+    #ch-brand { left: 84px; top: 46px; }
+    #ch-sec { right: 84px; top: 46px; width: 120px; height: 22px; }
+    .ch-sec-n { position: absolute; right: 0; top: 0; }
+    #ch-note { left: 84px; bottom: 46px; }
+    #ch-tc { right: 84px; bottom: 46px; }
+    #ch-dot { color: #f2614a; }
+  </style>
+  <div id="root" data-composition-id="chrome" data-width="1080" data-height="1350">
+    <div id="ch-wrap" data-layout-ignore>
+      <div id="ch-tl" class="ch-corner"></div>
+      <div id="ch-tr" class="ch-corner"></div>
+      <div id="ch-bl" class="ch-corner"></div>
+      <div id="ch-br" class="ch-corner"></div>
+      <div id="ch-brand" class="ch-label">◉ HARUMANIS D'AMAN / KEDAH</div>
+      <div id="ch-sec" class="ch-label">
+        <span class="ch-sec-n" id="ch-s1">01 / 05</span>
+        <span class="ch-sec-n" id="ch-s2">02 / 05</span>
+        <span class="ch-sec-n" id="ch-s3">03 / 05</span>
+        <span class="ch-sec-n" id="ch-s4">04 / 05</span>
+        <span class="ch-sec-n" id="ch-s5">05 / 05</span>
+      </div>
+      <div id="ch-note" class="ch-label">PRATONTON · BUKAN VERSI AKHIR</div>
+      <div id="ch-tc" class="ch-label"><span id="ch-dot">●</span> <span id="ch-tc-v">00:00:00:00</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const CREAM = "#f3ecdd";
+      const INK = "#1f2a1c";
+      const cuts = [0, 3.214, 8.036, 15, 23.571];
+      // Chrome colour follows the ground: dark, cream, orange, cream, dark -> cream.
+      tl.set("#ch-wrap", { color: CREAM }, 0);
+      tl.set("#ch-wrap", { color: INK }, cuts[1]);
+      tl.set("#ch-wrap", { color: CREAM }, cuts[4]);
+      tl.to("#ch-wrap", { color: INK, duration: 0.45, ease: "power2.inOut" }, cuts[4] + (60 / 112) * 5);
+      // Section counter.
+      const ids = ["#ch-s1", "#ch-s2", "#ch-s3", "#ch-s4", "#ch-s5"];
+      ids.forEach((id, i) => tl.set(id, { opacity: i === 0 ? 1 : 0 }, 0));
+      for (let i = 1; i < ids.length; i++) {
+        tl.set(ids[i - 1], { opacity: 0 }, cuts[i]);
+        tl.set(ids[i], { opacity: 1 }, cuts[i]);
+      }
+      // Running timecode, as in the reference (HH:MM:SS:FF at 30 fps).
+      const tcEl = document.querySelector("#ch-tc-v");
+      const clock = { t: 0 };
+      const pad = (n) => String(n).padStart(2, "0");
+      tl.fromTo(clock, { t: 0 }, {
+        t: 30, duration: 30, ease: "none",
+        onUpdate: () => {
+          const f = Math.floor(clock.t * 30 + 1e-6);
+          tcEl.textContent = "00:00:" + pad(Math.floor(f / 30)) + ":" + pad(f % 30);
+        },
+      }, 0);
+      window.__timelines["chrome"] = tl;
+    })();
+  </script>
+</template>

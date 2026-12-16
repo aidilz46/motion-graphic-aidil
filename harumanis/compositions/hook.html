@@ -1,0 +1,103 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: italic;
+      font-weight: 400;
+      src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-dark, #1e2a1b);
+    }
+    #hk-grain {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(242, 154, 46, 0.16), rgba(0, 0, 0, 0) 62%);
+    }
+    .hk-line {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .hk-sans {
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 150px;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      color: #f3ecdd;
+    }
+    .hk-serif {
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 124px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--color-accent, #f29a2e);
+    }
+    .hk-w {
+      display: inline-block;
+    }
+    #hk-l1 { top: 390px; }
+    #hk-l2 { top: 545px; }
+    #hk-l3 { top: 712px; }
+    #hk-sub {
+      position: absolute;
+      top: 905px;
+      left: 0;
+      width: 1080px;
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 500;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      color: rgba(243, 236, 221, 0.78);
+    }
+    #hk-sub-text {
+      display: inline-block;
+    }
+    #hk-drop {
+      position: absolute;
+      left: 480px;
+      top: 615px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #f3ecdd;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1350">
+    <div id="hk-grain"></div>
+    <div id="hk-l1" class="hk-line hk-sans"><span class="hk-w" id="hk-w1">Bukan</span></div>
+    <div id="hk-l2" class="hk-line hk-sans"><span class="hk-w" id="hk-w2">Perlis</span> <span class="hk-w" id="hk-w3">je</span></div>
+    <div id="hk-l3" class="hk-line hk-serif"><span class="hk-w" id="hk-w4">ada</span> <span class="hk-w" id="hk-w5">Harumanis...</span></div>
+    <div id="hk-sub"><span id="hk-sub-text">— Kedah pun ada.</span></div>
+    <div id="hk-drop"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const B = 60 / 112;
+      // Frame 0 already reads: "Bukan" is on screen and only settles.
+      tl.fromTo("#hk-w1", { scale: 1.08, opacity: 1 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 0);
+      // Words land on the beat, blurring in (no slide-up).
+      tl.fromTo("#hk-w2", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, B * 1);
+      tl.fromTo("#hk-w3", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, B * 1 + 0.09);
+      tl.fromTo("#hk-w4", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, B * 2);
+      // Payoff word whips in from the right and sharpens.
+      tl.fromTo("#hk-w5", { opacity: 0, x: 90, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.34, ease: "expo.out" }, B * 3);
+      // Mono line types itself on.
+      tl.fromTo("#hk-sub-text", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "steps(16)" }, B * 3 + 0.22);
+      // Exit: a drop of cream falls in and opens into the next scene (iris).
+      tl.fromTo("#hk-drop", { y: -760, scale: 1 }, { y: 0, duration: 0.2, ease: "power2.in" }, 2.78);
+      tl.to("#hk-drop", { scale: 17, duration: 0.24, ease: "power3.in" }, 2.98);
+      tl.to(["#hk-l1", "#hk-l2", "#hk-l3", "#hk-sub"], { filter: "blur(8px)", opacity: 0.4, duration: 0.2, ease: "power2.in" }, 2.98);
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,155 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: italic;
+      font-weight: 400;
+      src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #ou-ground {
+      position: absolute;
+      inset: 0;
+      background: #f3ecdd;
+    }
+    #ou-cta {
+      position: absolute;
+      left: 0;
+      top: 470px;
+      width: 1080px;
+      height: 380px;
+    }
+    #ou-c1 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 150px;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      color: #f3ecdd;
+      white-space: nowrap;
+    }
+    #ou-c2 {
+      position: absolute;
+      left: 0;
+      top: 150px;
+      width: 1080px;
+      text-align: center;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 190px;
+      line-height: 1;
+      color: var(--color-accent, #f29a2e);
+      white-space: nowrap;
+    }
+    #ou-badge {
+      position: absolute;
+      left: 340px;
+      top: 230px;
+      width: 400px;
+      height: 400px;
+    }
+    #ou-word {
+      position: absolute;
+      left: 0;
+      top: 660px;
+      width: 1080px;
+      text-align: center;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 112px;
+      line-height: 1;
+      color: var(--color-ink, #1f2a1c);
+      white-space: nowrap;
+    }
+    .ou-w {
+      display: inline-block;
+    }
+    #ou-place {
+      position: absolute;
+      left: 0;
+      top: 790px;
+      width: 1080px;
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.4em;
+      color: var(--color-accent-deep, #d0640c);
+    }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1080" data-height="1350">
+    <div id="ou-ground"></div>
+
+    <svg id="ou-badge" viewBox="0 0 400 400" data-layout-ignore>
+      <defs>
+        <linearGradient id="ou-skin" x1="0.85" y1="0.1" x2="0.15" y2="0.95">
+          <stop offset="0" stop-color="#F7C948" />
+          <stop offset="0.55" stop-color="#C9C64A" />
+          <stop offset="1" stop-color="#7FA23C" />
+        </linearGradient>
+      </defs>
+      <circle id="ou-ring" pathLength="1" cx="200" cy="200" r="190" fill="none" stroke="#F29A2E" stroke-width="5" />
+      <g id="ou-rays-spin"><g id="ou-rays" stroke="#1F2A1C" stroke-width="6" stroke-linecap="round">
+        <line x1="200" y1="22" x2="200" y2="48" /><line x1="200" y1="352" x2="200" y2="378" />
+        <line x1="22" y1="200" x2="48" y2="200" /><line x1="352" y1="200" x2="378" y2="200" />
+        <line x1="74" y1="74" x2="92" y2="92" /><line x1="308" y1="308" x2="326" y2="326" />
+        <line x1="74" y1="326" x2="92" y2="308" /><line x1="308" y1="92" x2="326" y2="74" />
+        <line x1="131" y1="34" x2="141" y2="58" /><line x1="259" y1="342" x2="269" y2="366" />
+        <line x1="34" y1="269" x2="58" y2="259" /><line x1="342" y1="141" x2="366" y2="131" />
+        <line x1="269" y1="34" x2="259" y2="58" /><line x1="131" y1="366" x2="141" y2="342" />
+        <line x1="34" y1="131" x2="58" y2="141" /><line x1="342" y1="259" x2="366" y2="269" />
+      </g></g>
+      <g id="ou-disc">
+        <circle cx="200" cy="200" r="128" fill="#F29A2E" stroke="#1F2A1C" stroke-width="7" />
+        <g transform="translate(118 108) scale(0.41)">
+          <path d="M200 70 C 292 60, 362 140, 356 248 C 350 356, 270 424, 182 414 C 100 404, 44 336, 54 246 C 62 176, 110 128, 150 102 C 168 90, 180 74, 200 70 Z" fill="url(#ou-skin)" stroke="#1F2A1C" stroke-width="16" stroke-linejoin="round" />
+          <path d="M200 72 C 202 58, 204 46, 210 34" fill="none" stroke="#1F2A1C" stroke-width="16" stroke-linecap="round" />
+          <path d="M210 40 C 245 6, 312 4, 346 26 C 312 56, 252 66, 210 40 Z" fill="#5E7F35" stroke="#1F2A1C" stroke-width="14" stroke-linejoin="round" />
+          <ellipse cx="270" cy="170" rx="26" ry="48" transform="rotate(-28 270 170)" fill="#FFFFFF" opacity="0.4" />
+        </g>
+      </g>
+    </svg>
+
+    <div id="ou-word"><span class="ou-w" id="ou-w1">Harumanis</span> <span class="ou-w" id="ou-w2">D'Aman</span></div>
+    <div id="ou-place">KEDAH</div>
+
+    <div id="ou-cta">
+      <div id="ou-c1">Jom tanam</div>
+      <div id="ou-c2">Harumanis!</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const B = 60 / 112;
+      // Drop: the call to action slams in on the downbeat.
+      tl.fromTo("#ou-c1", { scale: 1.3, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.36, ease: "expo.out" }, 0);
+      tl.fromTo("#ou-c2", { y: 50, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, B * 1);
+      // Colour flood to cream; the CTA is carried down to sit under the badge.
+      const F = B * 5;
+      tl.fromTo("#ou-ground", { backgroundColor: "#1e2a1b" }, { backgroundColor: "#f3ecdd", duration: 0.45, ease: "power2.inOut" }, F);
+      tl.to("#ou-cta", { y: 430, scale: 0.42, transformOrigin: "50% 50%", duration: 0.6, ease: "power3.inOut" }, F);
+      tl.to("#ou-c1", { color: "#1f2a1c", duration: 0.45, ease: "power2.inOut" }, F);
+      tl.to("#ou-c2", { color: "#d0640c", duration: 0.45, ease: "power2.inOut" }, F);
+      // Badge: disc springs in, ring draws, rays fan out and turn slowly.
+      tl.fromTo("#ou-disc", { scale: 0, transformOrigin: "200px 200px" }, { scale: 1, duration: 0.55, ease: "back.out(1.5)" }, F + 0.38);
+      tl.fromTo("#ou-ring", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, F + 0.45);
+      tl.fromTo("#ou-rays", { scale: 0.6, opacity: 0, svgOrigin: "200 200" }, { scale: 1, opacity: 1, duration: 0.45, ease: "expo.out" }, F + 0.55);
+      tl.fromTo("#ou-rays-spin", { rotation: 0, svgOrigin: "200 200" }, { rotation: 12, duration: 6.429 - F - 0.55, ease: "none" }, F + 0.55);
+      // Wordmark, per word; then the place line.
+      tl.fromTo("#ou-w1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, F + 0.75);
+      tl.fromTo("#ou-w2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, F + 0.84);
+      tl.fromTo("#ou-place", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, F + 1.0);
+      window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>
