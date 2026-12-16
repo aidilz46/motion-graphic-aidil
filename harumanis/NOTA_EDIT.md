@@ -1,7 +1,7 @@
 # Nota Edit: Harumanis D'Aman (Pusingan 3, pratonton draf)
 
-Fail pratonton: `renders/preview_harumanis_v3_draft.mp4` (1080x1350, 30 s, kualiti draf).
-Label "PRATONTON · BUKAN VERSI AKHIR" akan dibuang dalam render final.
+**Render final:** `renders/harumanis_final_45fps.mp4` (1080x1350, 30 s, 45 fps, kualiti `delivery`, H.264 + AAC, -16.5 LUFS).
+Label "PRATONTON" dah dibuang. Pratonton draf lama: `renders/preview_harumanis_v3_draft.mp4`.
 
 ## Perubahan pusingan 2
 - **Audio:** bunyi asal video reference (muzik dan SFX) digunakan terus mengikut arahan.
