@@ -1,6 +1,6 @@
-# Nota Edit: Harumanis D'Aman (Pusingan 2, pratonton draf)
+# Nota Edit: Harumanis D'Aman (Pusingan 3, pratonton draf)
 
-Fail pratonton: `renders/preview_harumanis_v2_draft.mp4` (1080x1350, 30 s, kualiti draf).
+Fail pratonton: `renders/preview_harumanis_v3_draft.mp4` (1080x1350, 30 s, kualiti draf).
 Label "PRATONTON · BUKAN VERSI AKHIR" akan dibuang dalam render final.
 
 ## Perubahan pusingan 2
@@ -13,6 +13,29 @@ Label "PRATONTON · BUKAN VERSI AKHIR" akan dibuang dalam render final.
   Ia dipapar sebagai kad foto dengan zoom perlahan, dan juga sebagai avatar bulat.
 - **Grafik baharu:** mangga dibelah dua, isi mangga dengan potongan petak, badge RM20 ribu,
   carta Padi lawan Harumanis, dan cop "Permintaan melebihi penawaran".
+
+## Pusingan 3: bahagian Othman (14.78–22.03 s) disusun semula ikut bunyi
+Setiap gerakan kini jatuh pada satu hentaman audio reference:
+
+| Masa (s) | Bunyi | Di skrin |
+|---|---|---|
+| 14.78 | tick | Panel wipe oren + ink masuk (scene Othman mula di sini, bukan 15.03) |
+| 15.07 | pop | Panel keluar, kad gambar mendarat |
+| 15.63 | swish | Nama **OTHMAN BIN ISMAIL** naik dengan wipe topeng, jawatan mengikut |
+| 16.42 | thump | Gambar "punch", tanda petikan terhentak |
+| 16.62 | swish | Kad petikan terbuka (tepat 1 s selepas nama) |
+| 16.97 | tick | Highlight "pulangan berganda" + sparkle |
+| 17.39 / 17.50 | pop | Kad petikan bertindan |
+| 17.81 | boom | Gelombang kejut + denyut nama + punch gambar |
+| 18.09 | boom | Gelombang kedua, kad petikan terhincut, tindanan terkipas |
+| 18.55 | click | Jalur oren sampai hujung, gambar masuk avatar, "Pulangan" |
+| 19.16 | ding | "berbanding tanaman padi" + sparkle |
+| 20.18 | pop | Bar Harumanis sampai, "berganda", anak panah naik, sparkle |
+| 20.64 / 20.78 | swish / thump | Tanda semak + "Permintaan dari seluruh Malaysia —", "buah tak mencukupi." |
+| 21.34 | ding | Highlight + sparkle |
+| 21.62 | thump | Panel wipe menutup, keluar ke skrin CTA |
+
+Grafik tambahan: tanda petikan besar, gelombang kejut, sparkle, anak panah naik, jalur oren sebagai bar "loading", dan panel wipe masuk/keluar.
 
 ## Susunan
 
