@@ -62,12 +62,14 @@
       const tl = gsap.timeline({ paused: true });
       const CREAM = "#f3ecdd";
       const INK = "#1f2a1c";
-      const cuts = [0, 3.214, 8.036, 15, 23.571];
-      // Chrome colour follows the ground: dark, cream, orange, cream, dark -> cream.
-      tl.set("#ch-wrap", { color: CREAM }, 0);
-      tl.set("#ch-wrap", { color: INK }, cuts[1]);
-      tl.set("#ch-wrap", { color: CREAM }, cuts[4]);
-      tl.to("#ch-wrap", { color: INK, duration: 0.45, ease: "power2.inOut" }, cuts[4] + (60 / 112) * 5);
+      // Section boundaries: hook, intro, data, Othman, CTA.
+      const cuts = [0, 3.233, 8.0, 15.033, 22.033];
+      // Chrome colour follows the ground under it.
+      const grounds = [
+        [0, INK], [1.133, CREAM], [3.233, INK], [7.0, CREAM], [8.0, INK],
+      ];
+      grounds.forEach(([t, c]) => tl.set("#ch-wrap", { color: c }, t));
+      tl.to("#ch-wrap", { color: CREAM, duration: 0.35, ease: "power2.inOut" }, 25.7);
       // Section counter.
       const ids = ["#ch-s1", "#ch-s2", "#ch-s3", "#ch-s4", "#ch-s5"];
       ids.forEach((id, i) => tl.set(id, { opacity: i === 0 ? 1 : 0 }, 0));

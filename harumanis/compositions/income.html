@@ -1,0 +1,203 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: italic;
+      font-weight: 400;
+      src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #e9e1cf;
+    }
+    #ic-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1350px;
+      background: var(--color-ground, #f3ecdd);
+      border: 7px solid rgba(31, 42, 28, 0);
+      border-radius: 48px;
+      overflow: hidden;
+    }
+    #ic-rays { position: absolute; left: 270px; top: 230px; width: 540px; height: 540px; }
+    #ic-ring {
+      position: absolute;
+      left: 340px;
+      top: 300px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      border: 5px solid var(--color-accent, #f29a2e);
+      opacity: 0;
+    }
+    #ic-disc {
+      position: absolute;
+      left: 340px;
+      top: 300px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: var(--color-accent, #f29a2e);
+      border: 7px solid var(--color-ink, #1f2a1c);
+    }
+    #ic-disc-t {
+      position: absolute;
+      left: 340px;
+      top: 300px;
+      width: 400px;
+      height: 400px;
+      text-align: center;
+      color: var(--color-ink, #1f2a1c);
+    }
+    #ic-rm {
+      margin-top: 98px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 132px;
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+    #ic-ribu {
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 84px;
+      line-height: 1;
+    }
+    #ic-l1 {
+      position: absolute;
+      left: 0;
+      top: 765px;
+      width: 1080px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 50px;
+      letter-spacing: -0.03em;
+      color: var(--color-ink, #1f2a1c);
+    }
+    #ic-l2 {
+      position: absolute;
+      left: 0;
+      top: 828px;
+      width: 1080px;
+      text-align: center;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 84px;
+      line-height: 1;
+      color: var(--color-accent-deep, #d0640c);
+    }
+    #ic-l3 {
+      position: absolute;
+      left: 0;
+      top: 950px;
+      width: 1080px;
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.1em;
+      color: rgba(31, 42, 28, 0.75);
+    }
+    #ic-cap1 {
+      position: absolute;
+      left: 0;
+      top: 850px;
+      width: 1080px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 84px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      color: var(--color-ink, #1f2a1c);
+    }
+    #ic-cap2 {
+      position: absolute;
+      left: 0;
+      top: 944px;
+      width: 1080px;
+      text-align: center;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 76px;
+      line-height: 1.05;
+      color: var(--color-ink, #1f2a1c);
+    }
+    #ic-hlw { position: relative; display: inline-block; }
+    #ic-hl {
+      position: absolute;
+      left: -8px;
+      right: -10px;
+      top: 22px;
+      bottom: 2px;
+      border-radius: 8px;
+      background: #f7c948;
+    }
+    #ic-hlt { position: relative; }
+    #ic-cap3 {
+      position: absolute;
+      left: 0;
+      top: 1050px;
+      width: 1080px;
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.1em;
+      color: rgba(31, 42, 28, 0.8);
+    }
+  </style>
+  <div id="root" data-composition-id="income" data-width="1080" data-height="1350">
+    <div id="ic-card">
+      <svg id="ic-rays" viewBox="0 0 540 540" data-layout-ignore>
+        <g stroke="#1F2A1C" stroke-width="7" stroke-linecap="round">
+          <line x1="270" y1="8" x2="270" y2="38" /><line x1="270" y1="502" x2="270" y2="532" />
+          <line x1="8" y1="270" x2="38" y2="270" /><line x1="502" y1="270" x2="532" y2="270" />
+          <line x1="85" y1="85" x2="106" y2="106" /><line x1="434" y1="434" x2="455" y2="455" />
+          <line x1="85" y1="455" x2="106" y2="434" /><line x1="434" y1="106" x2="455" y2="85" />
+          <line x1="170" y1="28" x2="180" y2="55" /><line x1="360" y1="485" x2="370" y2="512" />
+          <line x1="28" y1="370" x2="55" y2="360" /><line x1="485" y1="180" x2="512" y2="170" />
+          <line x1="370" y1="28" x2="360" y2="55" /><line x1="170" y1="512" x2="180" y2="485" />
+          <line x1="28" y1="170" x2="55" y2="180" /><line x1="485" y1="360" x2="512" y2="370" />
+        </g>
+      </svg>
+      <div id="ic-ring"></div>
+      <div id="ic-disc"></div>
+      <div id="ic-disc-t"><div id="ic-rm">RM20</div><div id="ic-ribu">ribu</div></div>
+      <div id="ic-l1" data-layout-ignore>Pendapatan boleh dijana sehingga</div>
+      <div id="ic-l2" data-layout-ignore>untuk satu relong tanah</div>
+      <div id="ic-l3" data-layout-ignore>DENGAN PENGURUSAN YANG BAIK</div>
+    </div>
+    <div id="ic-cap1">232 tan metrik</div>
+    <div id="ic-cap2"><span id="ic-hlw"><span id="ic-hl"></span><span id="ic-hlt">bernilai RM4.64 juta</span></span></div>
+    <div id="ic-cap3">JANGKAAN PENGELUARAN 2025</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // 11.667 dot; 12.0 it opens into the disc; 12.25 ring ripples; 12.61 hit lands the copy.
+      tl.fromTo("#ic-disc", { scale: 0 }, { scale: 0.14, duration: 0.18, ease: "back.out(2)" }, 0);
+      tl.to("#ic-disc", { scale: 1, duration: 0.4, ease: "expo.out" }, 0.33);
+      tl.fromTo("#ic-disc-t", { opacity: 0, scale: 0.8, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0.42);
+      tl.fromTo("#ic-rays", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 0.4);
+      tl.fromTo("#ic-rays", { rotation: 0 }, { rotation: 14, duration: 2.9, ease: "none" }, 0.4);
+      tl.fromTo("#ic-ring", { scale: 1, opacity: 1 }, { scale: 1.55, opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, 0.58);
+      tl.fromTo("#ic-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.94);
+      tl.fromTo("#ic-l2", { opacity: 0, x: 120, filter: "blur(12px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.24, ease: "expo.out" }, 1.05);
+      tl.fromTo("#ic-l3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 1.25);
+      // 13.63: the whole frame becomes a card and shrinks up; 13.75 caption; 14.0 highlight.
+      tl.to("#ic-card", { scale: 0.52, y: -232, borderColor: "rgba(31,42,28,1)", duration: 0.38, ease: "power3.inOut" }, 1.96);
+      tl.fromTo("#ic-cap1", { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.08);
+      tl.fromTo("#ic-cap2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 2.2);
+      tl.fromTo("#ic-hl", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.35, ease: "power2.inOut" }, 2.33);
+      tl.fromTo("#ic-cap3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 2.45);
+      tl.to(["#ic-card", "#ic-cap1", "#ic-cap2", "#ic-cap3"], { opacity: 0, filter: "blur(8px)", duration: 0.12, ease: "power2.in" }, 3.24);
+      window.__timelines["income"] = tl;
+    })();
+  </script>
+</template>

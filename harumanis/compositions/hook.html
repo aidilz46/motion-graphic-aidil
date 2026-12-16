@@ -10,57 +10,88 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: var(--color-dark, #1e2a1b);
+      background: var(--color-ground, #f3ecdd);
     }
-    #hk-grain {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 42%, rgba(242, 154, 46, 0.16), rgba(0, 0, 0, 0) 62%);
-    }
-    .hk-line {
+    .hk-sans {
       position: absolute;
       left: 0;
       width: 1080px;
       text-align: center;
       white-space: nowrap;
-    }
-    .hk-sans {
       font-family: "Inter", sans-serif;
       font-weight: 900;
-      font-size: 150px;
       line-height: 1;
-      letter-spacing: -0.045em;
-      color: #f3ecdd;
+      letter-spacing: -0.05em;
     }
-    .hk-serif {
+    .hk-w { display: inline-block; }
+    /* Part A: cream, the mango bounces like the reference's ball */
+    #hk-a { position: absolute; inset: 0; }
+    #hk-a1 { top: 330px; font-size: 150px; color: var(--color-ink, #1f2a1c); }
+    #hk-a2 { top: 490px; font-size: 132px; color: var(--color-ink, #1f2a1c); }
+    #hk-ball {
+      position: absolute;
+      left: 470px;
+      top: 860px;
+      width: 140px;
+      height: 154px;
+    }
+    #hk-shadow {
+      position: absolute;
+      left: 485px;
+      top: 1004px;
+      width: 110px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(31, 42, 28, 0.18);
+    }
+    /* Part B: dark */
+    #hk-b {
+      position: absolute;
+      inset: 0;
+      background: var(--color-dark, #1e2a1b);
+      opacity: 0;
+    }
+    #hk-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 44%, rgba(242, 154, 46, 0.18), rgba(0, 0, 0, 0) 60%);
+    }
+    #hk-b1 { top: 400px; font-size: 140px; color: #f3ecdd; }
+    #hk-b2 {
+      position: absolute;
+      left: 0;
+      top: 545px;
+      width: 1080px;
+      text-align: center;
+      white-space: nowrap;
       font-family: "Instrument Serif", serif;
       font-style: italic;
-      font-size: 124px;
+      font-size: 168px;
       line-height: 1;
-      letter-spacing: -0.01em;
       color: var(--color-accent, #f29a2e);
     }
-    .hk-w {
-      display: inline-block;
+    #hk-under {
+      position: absolute;
+      left: 250px;
+      top: 742px;
+      width: 580px;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--color-accent, #f29a2e);
     }
-    #hk-l1 { top: 390px; }
-    #hk-l2 { top: 545px; }
-    #hk-l3 { top: 712px; }
     #hk-sub {
       position: absolute;
-      top: 905px;
       left: 0;
+      top: 820px;
       width: 1080px;
       text-align: center;
       font-family: "JetBrains Mono", monospace;
       font-weight: 500;
-      font-size: 28px;
+      font-size: 36px;
       letter-spacing: 0.04em;
-      color: rgba(243, 236, 221, 0.78);
+      color: rgba(243, 236, 221, 0.85);
     }
-    #hk-sub-text {
-      display: inline-block;
-    }
+    #hk-sub-t { display: inline-block; }
     #hk-drop {
       position: absolute;
       left: 480px;
@@ -72,31 +103,64 @@
     }
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1350">
-    <div id="hk-grain"></div>
-    <div id="hk-l1" class="hk-line hk-sans"><span class="hk-w" id="hk-w1">Bukan</span></div>
-    <div id="hk-l2" class="hk-line hk-sans"><span class="hk-w" id="hk-w2">Perlis</span> <span class="hk-w" id="hk-w3">je</span></div>
-    <div id="hk-l3" class="hk-line hk-serif"><span class="hk-w" id="hk-w4">ada</span> <span class="hk-w" id="hk-w5">Harumanis...</span></div>
-    <div id="hk-sub"><span id="hk-sub-text">— Kedah pun ada.</span></div>
+    <div id="hk-a">
+      <div id="hk-a1" class="hk-sans"><span class="hk-w" id="hk-a1w">Bukan</span></div>
+      <div id="hk-a2" class="hk-sans"><span class="hk-w" id="hk-a2a">Perlis</span> <span class="hk-w" id="hk-a2b">je...</span></div>
+      <div id="hk-shadow"></div>
+      <svg id="hk-ball" viewBox="0 0 400 440" data-layout-ignore>
+        <defs>
+          <linearGradient id="hk-skin" x1="0.85" y1="0.1" x2="0.15" y2="0.95">
+            <stop offset="0" stop-color="#F7C948" /><stop offset="0.55" stop-color="#C9C64A" /><stop offset="1" stop-color="#7FA23C" />
+          </linearGradient>
+        </defs>
+        <path d="M200 70 C 292 60, 362 140, 356 248 C 350 356, 270 424, 182 414 C 100 404, 44 336, 54 246 C 62 176, 110 128, 150 102 C 168 90, 180 74, 200 70 Z" fill="url(#hk-skin)" stroke="#1F2A1C" stroke-width="16" stroke-linejoin="round" />
+        <path d="M210 40 C 245 6, 312 4, 346 26 C 312 56, 252 66, 210 40 Z" fill="#5E7F35" stroke="#1F2A1C" stroke-width="14" stroke-linejoin="round" />
+        <path d="M200 72 C 202 58, 204 46, 210 34" fill="none" stroke="#1F2A1C" stroke-width="16" stroke-linecap="round" />
+        <ellipse cx="270" cy="170" rx="26" ry="48" transform="rotate(-28 270 170)" fill="#FFFFFF" opacity="0.45" />
+      </svg>
+    </div>
+
+    <div id="hk-b">
+      <div id="hk-glow"></div>
+      <div id="hk-b1" class="hk-sans"><span class="hk-w" id="hk-b1w">ada</span></div>
+      <div id="hk-b2"><span class="hk-w" id="hk-b2w">Harumanis…</span></div>
+      <div id="hk-under"></div>
+      <div id="hk-sub"><span id="hk-sub-t">— Kedah pun ada.</span></div>
+    </div>
     <div id="hk-drop"></div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      const B = 60 / 112;
-      // Frame 0 already reads: "Bukan" is on screen and only settles.
-      tl.fromTo("#hk-w1", { scale: 1.08, opacity: 1 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 0);
-      // Words land on the beat, blurring in (no slide-up).
-      tl.fromTo("#hk-w2", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, B * 1);
-      tl.fromTo("#hk-w3", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, B * 1 + 0.09);
-      tl.fromTo("#hk-w4", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, B * 2);
-      // Payoff word whips in from the right and sharpens.
-      tl.fromTo("#hk-w5", { opacity: 0, x: 90, filter: "blur(14px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.34, ease: "expo.out" }, B * 3);
-      // Mono line types itself on.
-      tl.fromTo("#hk-sub-text", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.5, ease: "steps(16)" }, B * 3 + 0.22);
-      // Exit: a drop of cream falls in and opens into the next scene (iris).
-      tl.fromTo("#hk-drop", { y: -760, scale: 1 }, { y: 0, duration: 0.2, ease: "power2.in" }, 2.78);
-      tl.to("#hk-drop", { scale: 17, duration: 0.24, ease: "power3.in" }, 2.98);
-      tl.to(["#hk-l1", "#hk-l2", "#hk-l3", "#hk-sub"], { filter: "blur(8px)", opacity: 0.4, duration: 0.2, ease: "power2.in" }, 2.98);
+      // --- Part A (0 - 1.133): frame 0 already reads "Bukan" ---
+      tl.fromTo("#hk-a1w", { scale: 1.06 }, { scale: 1, duration: 0.4, ease: "expo.out" }, 0);
+      tl.fromTo("#hk-a2a", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.34);
+      tl.fromTo("#hk-a2b", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.61);
+      // Mango bounces on the audio's three taps (0.07, 0.34, 0.61).
+      const lands = [0.07, 0.34, 0.61, 0.8];
+      const peaks = [-110, -230, -120, -40];
+      tl.fromTo("#hk-ball", { y: -110, scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { y: 0, duration: 0.07, ease: "power2.in" }, 0);
+      for (let i = 0; i < lands.length - 1; i++) {
+        const t0 = lands[i];
+        const t1 = lands[i + 1];
+        const mid = (t0 + t1) / 2;
+        tl.to("#hk-ball", { scaleY: 0.82, scaleX: 1.12, duration: 0.03, ease: "power2.out" }, t0);
+        tl.to("#hk-ball", { scaleY: 1, scaleX: 1, duration: 0.06, ease: "power2.out" }, t0 + 0.03);
+        tl.to("#hk-ball", { y: peaks[i + 1], duration: mid - t0, ease: "power2.out" }, t0);
+        tl.to("#hk-ball", { y: 0, duration: t1 - mid, ease: "power2.in" }, mid);
+      }
+      tl.fromTo("#hk-shadow", { scaleX: 0.7, opacity: 0.5 }, { scaleX: 1, opacity: 1, duration: 0.07, ease: "power2.in" }, 0);
+      // --- Part B (1.133 - 3.233): hard cut on the hit ---
+      tl.set("#hk-a", { opacity: 0 }, 1.133);
+      tl.set("#hk-b", { opacity: 1 }, 1.133);
+      tl.fromTo("#hk-b1w", { scale: 1.25, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.26, ease: "expo.out" }, 1.133);
+      tl.fromTo("#hk-b2w", { x: 160, opacity: 0, filter: "blur(16px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 1.43);
+      tl.fromTo("#hk-under", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 1.71);
+      tl.fromTo("#hk-sub-t", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "steps(16)" }, 1.98);
+      // Exit: a cream drop falls and opens as an iris (2.80 - 3.233).
+      tl.fromTo("#hk-drop", { y: -760 }, { y: 0, duration: 0.15, ease: "power2.in" }, 2.8);
+      tl.fromTo("#hk-drop", { scale: 1 }, { scale: 17, duration: 0.28, ease: "power3.in" }, 2.95);
+      tl.to(["#hk-b1", "#hk-b2", "#hk-under", "#hk-sub"], { filter: "blur(8px)", opacity: 0.3, duration: 0.2, ease: "power2.in" }, 2.95);
       window.__timelines["hook"] = tl;
     })();
   </script>

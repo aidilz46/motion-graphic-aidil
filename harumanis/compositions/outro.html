@@ -14,14 +14,31 @@
     #ou-ground {
       position: absolute;
       inset: 0;
+      background: var(--color-ground, #f3ecdd);
+    }
+    #ou-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 34%, rgba(242, 154, 46, 0.22), rgba(0, 0, 0, 0) 55%);
+      opacity: 0;
+    }
+    #ou-pill {
+      position: absolute;
+      left: 230px;
+      top: 846px;
+      width: 620px;
+      height: 176px;
+      border-radius: 40px;
       background: #f3ecdd;
+      border: 5px solid var(--color-accent, #f29a2e);
+      opacity: 0;
     }
     #ou-cta {
       position: absolute;
       left: 0;
-      top: 470px;
+      top: 400px;
       width: 1080px;
-      height: 380px;
+      height: 300px;
     }
     #ou-c1 {
       position: absolute;
@@ -33,72 +50,95 @@
       font-weight: 900;
       font-size: 150px;
       line-height: 1;
-      letter-spacing: -0.045em;
-      color: #f3ecdd;
+      letter-spacing: -0.05em;
+      color: var(--color-ink, #1f2a1c);
       white-space: nowrap;
     }
     #ou-c2 {
       position: absolute;
       left: 0;
-      top: 150px;
+      top: 160px;
       width: 1080px;
       text-align: center;
       font-family: "Instrument Serif", serif;
       font-style: italic;
-      font-size: 190px;
+      font-size: 124px;
       line-height: 1;
-      color: var(--color-accent, #f29a2e);
+      color: var(--color-accent-deep, #d0640c);
       white-space: nowrap;
     }
-    #ou-badge {
+    .ou-w { display: inline-block; }
+    #ou-chips {
       position: absolute;
-      left: 340px;
-      top: 230px;
-      width: 400px;
-      height: 400px;
+      left: 0;
+      top: 830px;
+      width: 1080px;
+      text-align: center;
     }
+    .ou-chip {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 3px solid var(--color-ink, #1f2a1c);
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      color: var(--color-ink, #1f2a1c);
+      background: #fbf7ee;
+    }
+    #ou-badge { position: absolute; left: 380px; top: 170px; width: 320px; height: 320px; }
     #ou-word {
+      position: absolute;
+      left: 0;
+      top: 520px;
+      width: 1080px;
+      text-align: center;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 120px;
+      line-height: 1;
+      color: #f3ecdd;
+      white-space: nowrap;
+    }
+    #ou-place {
       position: absolute;
       left: 0;
       top: 660px;
       width: 1080px;
       text-align: center;
-      font-family: "Instrument Serif", serif;
-      font-style: italic;
-      font-size: 112px;
-      line-height: 1;
-      color: var(--color-ink, #1f2a1c);
-      white-space: nowrap;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 32px;
+      letter-spacing: 0.4em;
+      color: var(--color-accent, #f29a2e);
     }
-    .ou-w {
-      display: inline-block;
-    }
-    #ou-place {
+    #ou-src {
       position: absolute;
       left: 0;
-      top: 790px;
+      top: 1110px;
       width: 1080px;
       text-align: center;
       font-family: "JetBrains Mono", monospace;
-      font-weight: 700;
-      font-size: 30px;
-      letter-spacing: 0.4em;
-      color: var(--color-accent-deep, #d0640c);
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+      color: rgba(243, 236, 221, 0.7);
     }
   </style>
   <div id="root" data-composition-id="outro" data-width="1080" data-height="1350">
     <div id="ou-ground"></div>
+    <div id="ou-glow"></div>
 
     <svg id="ou-badge" viewBox="0 0 400 400" data-layout-ignore>
       <defs>
         <linearGradient id="ou-skin" x1="0.85" y1="0.1" x2="0.15" y2="0.95">
-          <stop offset="0" stop-color="#F7C948" />
-          <stop offset="0.55" stop-color="#C9C64A" />
-          <stop offset="1" stop-color="#7FA23C" />
+          <stop offset="0" stop-color="#F7C948" /><stop offset="0.55" stop-color="#C9C64A" /><stop offset="1" stop-color="#7FA23C" />
         </linearGradient>
       </defs>
       <circle id="ou-ring" pathLength="1" cx="200" cy="200" r="190" fill="none" stroke="#F29A2E" stroke-width="5" />
-      <g id="ou-rays-spin"><g id="ou-rays" stroke="#1F2A1C" stroke-width="6" stroke-linecap="round">
+      <g id="ou-rays-spin"><g id="ou-rays" stroke="#F3ECDD" stroke-width="6" stroke-linecap="round">
         <line x1="200" y1="22" x2="200" y2="48" /><line x1="200" y1="352" x2="200" y2="378" />
         <line x1="22" y1="200" x2="48" y2="200" /><line x1="352" y1="200" x2="378" y2="200" />
         <line x1="74" y1="74" x2="92" y2="92" /><line x1="308" y1="308" x2="326" y2="326" />
@@ -109,7 +149,7 @@
         <line x1="34" y1="131" x2="58" y2="141" /><line x1="342" y1="259" x2="366" y2="269" />
       </g></g>
       <g id="ou-disc">
-        <circle cx="200" cy="200" r="128" fill="#F29A2E" stroke="#1F2A1C" stroke-width="7" />
+        <circle cx="200" cy="200" r="128" fill="#F29A2E" stroke="#F3ECDD" stroke-width="7" />
         <g transform="translate(118 108) scale(0.41)">
           <path d="M200 70 C 292 60, 362 140, 356 248 C 350 356, 270 424, 182 414 C 100 404, 44 336, 54 246 C 62 176, 110 128, 150 102 C 168 90, 180 74, 200 70 Z" fill="url(#ou-skin)" stroke="#1F2A1C" stroke-width="16" stroke-linejoin="round" />
           <path d="M200 72 C 202 58, 204 46, 210 34" fill="none" stroke="#1F2A1C" stroke-width="16" stroke-linecap="round" />
@@ -118,37 +158,49 @@
         </g>
       </g>
     </svg>
-
     <div id="ou-word"><span class="ou-w" id="ou-w1">Harumanis</span> <span class="ou-w" id="ou-w2">D'Aman</span></div>
     <div id="ou-place">KEDAH</div>
 
+    <div id="ou-pill"></div>
     <div id="ou-cta">
-      <div id="ou-c1">Jom tanam</div>
-      <div id="ou-c2">Harumanis!</div>
+      <div id="ou-c1"><span class="ou-w" id="ou-c1a">Jom</span> <span class="ou-w" id="ou-c1b">beli</span></div>
+      <div id="ou-c2"><span class="ou-w" id="ou-c2a">Harumanis</span> <span class="ou-w" id="ou-c2b">Kedah!</span></div>
     </div>
+    <div id="ou-chips"><span class="ou-chip" id="ou-ch1">Musim April – Jun</span><br /><span class="ou-chip" id="ou-ch2">Kualiti setanding Perlis</span></div>
+
+    <div id="ou-src" data-layout-ignore>Sumber: Sinar Harian (8 Mei 2024) · Portal Rasmi<br />Kerajaan Negeri Kedah (4 Mei 2025)</div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      const B = 60 / 112;
-      // Drop: the call to action slams in on the downbeat.
-      tl.fromTo("#ou-c1", { scale: 1.3, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.36, ease: "expo.out" }, 0);
-      tl.fromTo("#ou-c2", { y: 50, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, B * 1);
-      // Colour flood to cream; the CTA is carried down to sit under the badge.
-      const F = B * 5;
-      tl.fromTo("#ou-ground", { backgroundColor: "#1e2a1b" }, { backgroundColor: "#f3ecdd", duration: 0.45, ease: "power2.inOut" }, F);
-      tl.to("#ou-cta", { y: 430, scale: 0.42, transformOrigin: "50% 50%", duration: 0.6, ease: "power3.inOut" }, F);
-      tl.to("#ou-c1", { color: "#1f2a1c", duration: 0.45, ease: "power2.inOut" }, F);
-      tl.to("#ou-c2", { color: "#d0640c", duration: 0.45, ease: "power2.inOut" }, F);
-      // Badge: disc springs in, ring draws, rays fan out and turn slowly.
-      tl.fromTo("#ou-disc", { scale: 0, transformOrigin: "200px 200px" }, { scale: 1, duration: 0.55, ease: "back.out(1.5)" }, F + 0.38);
-      tl.fromTo("#ou-ring", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, F + 0.45);
-      tl.fromTo("#ou-rays", { scale: 0.6, opacity: 0, svgOrigin: "200 200" }, { scale: 1, opacity: 1, duration: 0.45, ease: "expo.out" }, F + 0.55);
-      tl.fromTo("#ou-rays-spin", { rotation: 0, svgOrigin: "200 200" }, { rotation: 12, duration: 6.429 - F - 0.55, ease: "none" }, F + 0.55);
-      // Wordmark, per word; then the place line.
-      tl.fromTo("#ou-w1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, F + 0.75);
-      tl.fromTo("#ou-w2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, F + 0.84);
-      tl.fromTo("#ou-place", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, F + 1.0);
+      // 22.3 - 22.6 whoosh: "Jom beli" whips in.
+      tl.fromTo(["#ou-c1a", "#ou-c1b"], { x: 520, opacity: 0, filter: "blur(18px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out", stagger: 0.05 }, 0.27);
+      // 23.52 big hit: "Harumanis Kedah!" slams.
+      tl.fromTo(["#ou-c2a", "#ou-c2b"], { scale: 1.35, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "expo.out", stagger: 0.07 }, 1.49);
+      // 24.33 / 24.6 chips.
+      tl.fromTo("#ou-ch1", { opacity: 0, y: 16, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 2.3);
+      tl.fromTo("#ou-ch2", { opacity: 0, y: 16, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 2.57);
+      // 25.7 strong hit: flood to dark; the CTA is carried down; badge springs in.
+      const F = 3.667;
+      tl.to("#ou-chips", { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power2.in" }, F - 0.05);
+      tl.fromTo("#ou-ground", { backgroundColor: "#f3ecdd" }, { backgroundColor: "#1e2a1b", duration: 0.35, ease: "power2.inOut" }, F);
+      tl.fromTo("#ou-glow", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, F + 0.1);
+      tl.to("#ou-cta", { y: 384, scale: 0.46, transformOrigin: "50% 50%", duration: 0.5, ease: "power3.inOut" }, F);
+      tl.to("#ou-c1", { color: "#f3ecdd", duration: 0.35, ease: "power2.inOut" }, F);
+      tl.to("#ou-c2", { color: "#f29a2e", duration: 0.35, ease: "power2.inOut" }, F);
+      tl.fromTo("#ou-disc", { scale: 0, svgOrigin: "200 200" }, { scale: 1, duration: 0.5, ease: "back.out(1.5)" }, F + 0.12);
+      tl.fromTo("#ou-ring", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, F + 0.2);
+      tl.fromTo("#ou-rays", { scale: 0.6, opacity: 0, svgOrigin: "200 200" }, { scale: 1, opacity: 1, duration: 0.4, ease: "expo.out" }, F + 0.3);
+      tl.fromTo("#ou-rays-spin", { rotation: 0, svgOrigin: "200 200" }, { rotation: 14, duration: 7.967 - F - 0.3, ease: "none" }, F + 0.3);
+      // 26.43 wordmark, then the place line.
+      tl.fromTo("#ou-w1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 4.4);
+      tl.fromTo("#ou-w2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 4.47);
+      tl.fromTo("#ou-place", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 4.75);
+      tl.fromTo("#ou-src", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 5.0);
+      // 27.89 strong hit: the CTA becomes a button.
+      tl.fromTo("#ou-pill", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.7)" }, 5.857);
+      tl.to("#ou-c1", { color: "#1f2a1c", duration: 0.2, ease: "power2.out" }, 5.857);
+      tl.to("#ou-c2", { color: "#d0640c", duration: 0.2, ease: "power2.out" }, 5.857);
       window.__timelines["outro"] = tl;
     })();
   </script>

@@ -10,101 +10,127 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
-      background: var(--color-flood, #f5a93b);
-    }
-    #st-stage {
-      position: absolute;
-      inset: 0;
+      background: var(--color-ground, #f3ecdd);
     }
     #st-pill {
       position: absolute;
-      top: 196px;
       left: 0;
+      top: 300px;
       width: 1080px;
       text-align: center;
     }
     #st-pill-in {
       display: inline-block;
-      padding: 12px 26px;
+      padding: 12px 24px;
       border-radius: 999px;
-      background: var(--color-ink, #1f2a1c);
-      color: #f3ecdd;
+      background: var(--color-accent-deep, #d0640c);
+      color: #fff8ec;
       font-family: "JetBrains Mono", monospace;
       font-weight: 700;
       font-size: 28px;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.08em;
     }
-    .st-num {
+    #st-num {
       position: absolute;
       left: 0;
+      top: 400px;
       width: 1080px;
       text-align: center;
       font-family: "Inter", sans-serif;
       font-weight: 900;
-      font-size: 270px;
+      font-size: 300px;
       line-height: 1;
       letter-spacing: -0.06em;
       font-variant-numeric: tabular-nums;
       color: var(--color-ink, #1f2a1c);
     }
-    .st-label {
+    #st-label {
       position: absolute;
       left: 0;
+      top: 712px;
       width: 1080px;
       text-align: center;
       font-family: "Instrument Serif", serif;
       font-style: italic;
-      font-size: 92px;
+      font-size: 100px;
       line-height: 1;
       color: var(--color-ink, #1f2a1c);
     }
-    #st-n1 { top: 290px; }
-    #st-l1 { top: 570px; }
-    #st-div {
+    #st-badge {
       position: absolute;
-      left: 270px;
-      top: 706px;
-      width: 540px;
-      height: 6px;
-      border-radius: 3px;
-      background: var(--color-ink, #1f2a1c);
+      left: 770px;
+      top: 440px;
+      width: 230px;
+      height: 230px;
     }
-    #st-n2 { top: 760px; }
-    #st-l2 { top: 1040px; }
+    #st-badge-in {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--color-accent, #f29a2e);
+      border: 5px solid var(--color-ink, #1f2a1c);
+      text-align: center;
+      color: var(--color-ink, #1f2a1c);
+    }
+    #st-badge-n {
+      margin-top: 52px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 78px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+    #st-badge-u {
+      margin-top: 4px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.12em;
+    }
+    #st-chips {
+      position: absolute;
+      left: 0;
+      top: 880px;
+      width: 1080px;
+      text-align: center;
+    }
+    .st-chip {
+      display: inline-block;
+      margin: 0 8px 14px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 3px solid var(--color-ink, #1f2a1c);
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: var(--color-ink, #1f2a1c);
+    }
   </style>
   <div id="root" data-composition-id="stats" data-width="1080" data-height="1350">
-    <div id="st-stage">
-      <div id="st-pill"><span id="st-pill-in">DALAM ANGKA</span></div>
-      <div id="st-n1" class="st-num"><span id="st-n1v">0</span></div>
-      <div id="st-l1" class="st-label">pengusaha aktif</div>
-      <div id="st-div"></div>
-      <div id="st-n2" class="st-num"><span id="st-n2v">0</span></div>
-      <div id="st-l2" class="st-label">hektar</div>
+    <div id="st-pill"><span id="st-pill-in">PERSATUAN PENGUSAHA HARUMANIS KEDAH</span></div>
+    <div id="st-num"><span id="st-num-v">0</span></div>
+    <div id="st-label">pengusaha aktif</div>
+    <div id="st-badge" data-layout-allow-overlap>
+      <div id="st-badge-in"><div id="st-badge-n">110</div><div id="st-badge-u">HEKTAR</div></div>
     </div>
+    <div id="st-chips"><span class="st-chip" id="st-c1">Ditubuhkan 2016</span></div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      const B = 60 / 112;
-      const n1 = document.querySelector("#st-n1v");
-      const n2 = document.querySelector("#st-n2v");
-      const c1 = { v: 0 };
-      const c2 = { v: 0 };
-      tl.fromTo("#st-pill-in", { opacity: 0, filter: "blur(8px)", scale: 0.9 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.25, ease: "power4.out" }, 0.05);
-      // 128 counts up and lands on beat 3.
-      tl.fromTo("#st-n1", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.25);
-      tl.fromTo(c1, { v: 0 }, { v: 128, duration: B * 3 - 0.25, ease: "power3.out", onUpdate: () => { n1.textContent = String(Math.round(c1.v)); } }, 0.25);
-      tl.fromTo("#st-n1v", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "expo.out" }, B * 3);
-      tl.fromTo("#st-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, B * 3 + 0.08);
-      // Divider draws on beat 4.
-      tl.fromTo("#st-div", { scaleX: 0, transformOrigin: "50% 50%" }, { scaleX: 1, duration: 0.4, ease: "power3.inOut" }, B * 4 - 0.05);
-      // 110 counts up and lands on beat 8.
-      tl.fromTo("#st-n2", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, B * 5);
-      tl.fromTo(c2, { v: 0 }, { v: 110, duration: B * 3, ease: "power3.out", onUpdate: () => { n2.textContent = String(Math.round(c2.v)); } }, B * 5);
-      tl.fromTo("#st-n2v", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "expo.out" }, B * 8);
-      tl.fromTo("#st-l2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, B * 8 + 0.08);
-      // Exit: whip left; the next scene arrives from the right.
-      tl.to("#st-stage", { x: -420, filter: "blur(16px)", opacity: 0, duration: 0.28, ease: "power3.in" }, 6.68);
+      const num = document.querySelector("#st-num-v");
+      const c = { v: 0 };
+      // 9.75 pill + number starts rolling; lands on the 10.44 hit; badge stamps 10.5.
+      tl.fromTo("#st-pill-in", { opacity: 0, scale: 0.9, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.25);
+      tl.fromTo("#st-num", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.out" }, 0.3);
+      tl.fromTo(c, { v: 0 }, { v: 128, duration: 0.64, ease: "power3.out", onUpdate: () => { num.textContent = String(Math.round(c.v)); } }, 0.3);
+      tl.fromTo("#st-num-v", { filter: "blur(6px)" }, { filter: "blur(0px)", duration: 0.64, ease: "power3.out" }, 0.3);
+      tl.fromTo("#st-num", { scale: 1.06 }, { scale: 1, duration: 0.25, ease: "expo.out" }, 0.94);
+      tl.fromTo("#st-label", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.94);
+      tl.fromTo("#st-badge-in", { scale: 0, rotation: -40 }, { scale: 1, rotation: -10, duration: 0.3, ease: "back.out(1.7)" }, 1.0);
+      // Chips on 11.0 and 11.24.
+      tl.fromTo("#st-c1", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 1.24);
+      tl.to(["#st-pill", "#st-num", "#st-label", "#st-badge", "#st-chips"], { opacity: 0, filter: "blur(8px)", duration: 0.12, ease: "power2.in" }, 2.02);
       window.__timelines["stats"] = tl;
     })();
   </script>

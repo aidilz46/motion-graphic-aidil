@@ -1,0 +1,104 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      font-style: italic;
+      font-weight: 400;
+      src: url("assets/fonts/InstrumentSerif-Italic.woff2") format("woff2");
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--color-flood, #f5a93b);
+    }
+    .dm-sans {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      color: var(--color-ink, #1f2a1c);
+      white-space: nowrap;
+    }
+    .dm-serif {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      text-align: center;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    #dm-a1 { top: 400px; font-size: 136px; }
+    #dm-a2 { top: 540px; font-size: 190px; color: var(--color-ink, #1f2a1c); }
+    #dm-a3 {
+      position: absolute;
+      left: 0;
+      top: 790px;
+      width: 1080px;
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.14em;
+      color: var(--color-ink, #1f2a1c);
+    }
+    #dm-panel {
+      position: absolute;
+      inset: 0;
+      background: var(--color-ground, #f3ecdd);
+    }
+    #dm-b1 { top: 380px; font-size: 136px; }
+    #dm-b2 { top: 520px; font-size: 190px; color: var(--color-accent-deep, #d0640c); }
+    #dm-stamp {
+      position: absolute;
+      left: 290px;
+      top: 800px;
+      width: 500px;
+      padding: 16px 0;
+      border: 6px solid #c2410c;
+      border-radius: 14px;
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 1.25;
+      letter-spacing: 0.1em;
+      color: #c2410c;
+    }
+  </style>
+  <div id="root" data-composition-id="demand" data-width="1080" data-height="1350">
+    <div id="dm-a1" class="dm-sans">Permintaan</div>
+    <div id="dm-a2" class="dm-serif">tinggi.</div>
+    <div id="dm-a3">DARI SELURUH MALAYSIA</div>
+    <div id="dm-panel">
+      <div id="dm-b1" class="dm-sans">Kualiti</div>
+      <div id="dm-b2" class="dm-serif">tinggi.</div>
+      <div id="dm-stamp">PERMINTAAN MELEBIHI<br />PENAWARAN</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // 8.00 flood hit, 8.24 strong hit, 8.52 tick.
+      tl.fromTo("#dm-a1", { scale: 1.18, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "expo.out" }, 0);
+      tl.fromTo("#dm-a2", { x: 140, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "expo.out" }, 0.24);
+      tl.fromTo("#dm-a3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.52);
+      // 8.75 - 8.833: the cream panel whips across; slam on 8.833.
+      tl.fromTo("#dm-panel", { x: 1100 }, { x: 0, duration: 0.11, ease: "power3.in" }, 0.72);
+      tl.set(["#dm-a1", "#dm-a2", "#dm-a3"], { opacity: 0 }, 0.833);
+      tl.fromTo("#dm-b1", { x: 200, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.24, ease: "expo.out" }, 0.8);
+      tl.fromTo("#dm-b2", { x: 260, opacity: 0, filter: "blur(16px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.24, ease: "expo.out" }, 0.86);
+      // 9.05 strong hit: rubber stamp.
+      tl.fromTo("#dm-stamp", { scale: 1.7, rotation: -14, opacity: 0 }, { scale: 1, rotation: -6, opacity: 1, duration: 0.16, ease: "power4.in" }, 0.94);
+      // Clear before 9.5 (the reference goes blank).
+      tl.to(["#dm-b1", "#dm-b2", "#dm-stamp"], { opacity: 0, filter: "blur(8px)", duration: 0.1, ease: "power2.in" }, 1.4);
+      window.__timelines["demand"] = tl;
+    })();
+  </script>
+</template>

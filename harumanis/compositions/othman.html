@@ -12,193 +12,336 @@
       overflow: hidden;
       background: var(--color-ground, #f3ecdd);
     }
-    /* Footage window (reference's UI-card grammar). The real interview clip goes in #oth-media. */
-    #oth-card {
+    /* ---------- Phase A: portrait, name, quote ---------- */
+    #oc-a { position: absolute; inset: 0; }
+    #oc-card {
       position: absolute;
-      left: 108px;
-      top: 150px;
-      width: 864px;
-      height: 500px;
-      border: 4px solid var(--color-ink, #1f2a1c);
-      border-radius: 26px;
+      left: 96px;
+      top: 120px;
+      width: 888px;
+      height: 630px;
+      border: 5px solid var(--color-ink, #1f2a1c);
+      border-radius: 30px;
       overflow: hidden;
-      background: var(--color-dark, #1e2a1b);
-      box-shadow: 10px 12px 0 var(--color-ink, #1f2a1c);
+      background: #e8e2d6;
+      box-shadow: 12px 14px 0 var(--color-ink, #1f2a1c);
     }
-    #oth-bar {
+    #oc-kb { position: absolute; inset: 0; }
+    #oc-img {
       position: absolute;
       left: 0;
       top: 0;
       width: 100%;
-      height: 54px;
-      background: var(--color-ink, #1f2a1c);
-      border-bottom: 3px solid #0f160d;
+      height: 100%;
+      object-fit: cover;
+      object-position: 30% 18%;
     }
-    .oth-dot {
+    #oc-tag {
       position: absolute;
-      top: 19px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-    }
-    #oth-bar-label {
-      position: absolute;
-      left: 110px;
-      top: 15px;
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 700;
-      font-size: 20px;
-      letter-spacing: 0.14em;
-      color: rgba(243, 236, 221, 0.85);
-    }
-    #oth-bar-rec {
-      position: absolute;
-      right: 22px;
-      top: 15px;
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 700;
-      font-size: 20px;
-      letter-spacing: 0.14em;
-      color: #f2614a;
-    }
-    #oth-media {
-      position: absolute;
-      left: 0;
-      top: 54px;
-      width: 100%;
-      height: 446px;
-      background: repeating-linear-gradient(135deg, #24321f 0 22px, #1e2a1b 22px 44px);
-    }
-    #oth-ph {
-      position: absolute;
-      left: 0;
-      top: 120px;
-      width: 100%;
-      text-align: center;
+      left: 24px;
+      bottom: 22px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(31, 42, 28, 0.82);
       font-family: "JetBrains Mono", monospace;
       font-weight: 700;
       font-size: 28px;
-      letter-spacing: 0.12em;
-      color: rgba(243, 236, 221, 0.6);
+      letter-spacing: 0.1em;
+      color: #f3ecdd;
     }
-    #oth-ph-icon {
-      display: block;
-      margin: 0 auto 18px;
-      width: 120px;
-      height: 120px;
-    }
-    #oth-accent {
+    .oc-qcard {
       position: absolute;
-      left: 108px;
-      top: 700px;
+      left: 510px;
+      top: 280px;
+      width: 444px;
+      height: 216px;
+      border: 4px solid var(--color-ink, #1f2a1c);
+      border-radius: 20px;
+      background: #fbf7ee;
+    }
+    #oc-g2 { left: 476px; top: 246px; background: #efe7d6; }
+    #oc-g1 { left: 493px; top: 263px; background: #f5efe3; }
+    #oc-q { box-shadow: 8px 10px 0 rgba(31, 42, 28, 0.9); overflow: hidden; }
+    #oc-qbar {
+      height: 46px;
+      background: var(--color-ink, #1f2a1c);
+      position: relative;
+    }
+    .oc-dot { position: absolute; top: 16px; width: 14px; height: 14px; border-radius: 50%; }
+    #oc-qlabel {
+      position: absolute;
+      left: 96px;
+      top: 9px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      color: rgba(243, 236, 221, 0.9);
+    }
+    #oc-qtext {
+      padding: 18px 26px 0;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 52px;
+      line-height: 1.05;
+      color: var(--color-ink, #1f2a1c);
+      white-space: nowrap;
+    }
+    .oc-qw { display: inline-block; }
+    #oc-hlw { position: relative; display: inline-block; }
+    #oc-hl {
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      top: 14px;
+      bottom: 2px;
+      border-radius: 6px;
+      background: #f7c948;
+    }
+    #oc-hlt { position: relative; }
+    #oc-accent {
+      position: absolute;
+      left: 96px;
+      top: 782px;
       width: 72px;
       height: 10px;
       border-radius: 5px;
       background: var(--color-accent, #f29a2e);
     }
-    #oth-name {
+    #oc-name {
       position: absolute;
-      left: 108px;
-      top: 724px;
-      width: 864px;
+      left: 96px;
+      top: 806px;
+      width: 888px;
       font-family: "Inter", sans-serif;
       font-weight: 900;
-      font-size: 112px;
+      font-size: 106px;
       line-height: 0.93;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.04em;
       color: var(--color-ink, #1f2a1c);
       white-space: nowrap;
     }
-    .oth-ch {
-      display: inline-block;
-    }
-    #oth-role {
+    .oc-ch { display: inline-block; }
+    #oc-role {
       position: absolute;
-      left: 108px;
-      top: 950px;
-      width: 864px;
+      left: 96px;
+      top: 1018px;
+      width: 888px;
       font-family: "Inter", sans-serif;
       font-weight: 600;
-      font-size: 32px;
-      line-height: 1.22;
+      font-size: 34px;
+      line-height: 1.2;
       letter-spacing: -0.01em;
-      color: rgba(31, 42, 28, 0.82);
+      color: rgba(31, 42, 28, 0.85);
     }
-    #oth-quote {
+    /* ---------- Phase B: returns vs padi ---------- */
+    #oc-b { position: absolute; inset: 0; }
+    #oc-avatar {
       position: absolute;
-      left: 108px;
-      top: 1046px;
-      width: 864px;
-      font-family: "Instrument Serif", serif;
-      font-style: italic;
-      font-size: 74px;
-      line-height: 1.02;
+      left: 96px;
+      top: 140px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid var(--color-ink, #1f2a1c);
+      overflow: hidden;
+      background: #e8e2d6;
+    }
+    #oc-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    #oc-hname {
+      position: absolute;
+      left: 270px;
+      top: 160px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 50px;
+      letter-spacing: -0.03em;
+      color: var(--color-ink, #1f2a1c);
+      white-space: nowrap;
+    }
+    #oc-hrole {
+      position: absolute;
+      left: 270px;
+      top: 228px;
+      width: 714px;
+      font-family: "Inter", sans-serif;
+      font-weight: 600;
+      font-size: 28px;
+      line-height: 1.2;
+      color: rgba(31, 42, 28, 0.8);
+    }
+    #oc-t1 {
+      position: absolute;
+      left: 96px;
+      top: 360px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 84px;
+      line-height: 1;
+      letter-spacing: -0.05em;
       color: var(--color-ink, #1f2a1c);
     }
-    .oth-qw {
-      display: inline-block;
-      position: relative;
-    }
-    #oth-hl-wrap {
-      position: relative;
-      display: inline-block;
-    }
-    #oth-hl {
+    #oc-t2 {
       position: absolute;
-      left: -6px;
-      right: -8px;
-      top: 18px;
+      left: 96px;
+      top: 446px;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 88px;
+      line-height: 1;
+      color: var(--color-accent-deep, #d0640c);
+      white-space: nowrap;
+    }
+    .oc-blabel {
+      position: absolute;
+      left: 96px;
+      font-family: "Inter", sans-serif;
+      font-weight: 800;
+      font-size: 40px;
+      color: var(--color-ink, #1f2a1c);
+    }
+    #oc-bl1 { top: 610px; }
+    #oc-bl2 { top: 714px; }
+    .oc-bar {
+      position: absolute;
+      left: 330px;
+      height: 66px;
+      border: 4px solid var(--color-ink, #1f2a1c);
+      border-radius: 14px;
+    }
+    #oc-bar1 { top: 598px; width: 260px; background: #b8bf86; }
+    #oc-bar2 { top: 702px; width: 520px; background: var(--color-accent, #f29a2e); }
+    #oc-ber {
+      position: absolute;
+      left: 600px;
+      top: 782px;
+      width: 250px;
+      text-align: right;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 64px;
+      line-height: 1;
+      color: var(--color-accent-deep, #d0640c);
+    }
+    #oc-check {
+      position: absolute;
+      left: 96px;
+      top: 912px;
+      width: 52px;
+      height: 52px;
+    }
+    #oc-l1 {
+      position: absolute;
+      left: 166px;
+      top: 916px;
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: -0.02em;
+      color: var(--color-ink, #1f2a1c);
+      white-space: nowrap;
+    }
+    #oc-l2 {
+      position: absolute;
+      left: 96px;
+      top: 980px;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 96px;
+      line-height: 1;
+      color: var(--color-ink, #1f2a1c);
+      white-space: nowrap;
+    }
+    #oc-l2w { position: relative; display: inline-block; }
+    #oc-hl2 {
+      position: absolute;
+      left: -8px;
+      right: -10px;
+      top: 30px;
       bottom: 4px;
+      border-radius: 8px;
       background: #f7c948;
-      border-radius: 6px;
-      z-index: 0;
     }
-    #oth-hl-text {
-      position: relative;
-      z-index: 1;
-    }
+    #oc-l2t { position: relative; }
   </style>
   <div id="root" data-composition-id="othman" data-width="1080" data-height="1350">
-    <div id="oth-card">
-      <div id="oth-bar" data-layout-ignore>
-        <div class="oth-dot" style="left: 22px; background: #f2614a"></div>
-        <div class="oth-dot" style="left: 48px; background: #f7c948"></div>
-        <div class="oth-dot" style="left: 74px; background: #8db043"></div>
-        <div id="oth-bar-label">TEMU BUAL</div>
-        <div id="oth-bar-rec">● REC</div>
+    <div id="oc-a">
+      <div id="oc-card">
+        <div id="oc-kb"><img id="oc-img" src="assets/images/othman_card.jpg" alt="Othman bin Ismail" /></div>
+        <div id="oc-tag">HARUMANIS D'AMAN</div>
       </div>
-      <!-- PLACEHOLDER: replace this div's contents with the trimmed interview <video> once the raw footage is supplied. -->
-      <div id="oth-media" data-hold="true">
-        <div id="oth-ph">
-          <svg id="oth-ph-icon" viewBox="0 0 120 120" fill="none">
-            <circle cx="60" cy="44" r="22" stroke="rgba(243,236,221,0.55)" stroke-width="5" />
-            <path d="M18 108 C 22 80, 40 70, 60 70 C 80 70, 98 80, 102 108" stroke="rgba(243,236,221,0.55)" stroke-width="5" stroke-linecap="round" />
-          </svg>
-          FOOTAGE TEMU BUAL DI SINI
+      <div id="oc-g2" class="oc-qcard"></div>
+      <div id="oc-g1" class="oc-qcard"></div>
+      <div id="oc-q" class="oc-qcard">
+        <div id="oc-qbar" data-layout-ignore>
+          <div class="oc-dot" style="left: 18px; background: #f2614a"></div>
+          <div class="oc-dot" style="left: 42px; background: #f7c948"></div>
+          <div class="oc-dot" style="left: 66px; background: #8db043"></div>
+          <div id="oc-qlabel">PETIKAN</div>
         </div>
+        <div id="oc-qtext"><span class="oc-qw">“Mampu</span> <span class="oc-qw">beri</span><br /><span id="oc-hlw"><span id="oc-hl"></span><span id="oc-hlt"><span class="oc-qw">pulangan</span> <span class="oc-qw">berganda”</span></span></span></div>
       </div>
+      <div id="oc-accent"></div>
+      <div id="oc-name" aria-label="OTHMAN BIN ISMAIL"><span class="oc-ch">O</span><span class="oc-ch">T</span><span class="oc-ch">H</span><span class="oc-ch">M</span><span class="oc-ch">A</span><span class="oc-ch">N</span><br /><span class="oc-ch">B</span><span class="oc-ch">I</span><span class="oc-ch">N</span><span class="oc-ch">&nbsp;</span><span class="oc-ch">I</span><span class="oc-ch">S</span><span class="oc-ch">M</span><span class="oc-ch">A</span><span class="oc-ch">I</span><span class="oc-ch">L</span></div>
+      <div id="oc-role">Pengerusi Persatuan Pengusaha<br />Harumanis Kedah</div>
     </div>
 
-    <div id="oth-accent"></div>
-    <div id="oth-name" aria-label="OTHMAN BIN ISMAIL"><span class="oth-ch">O</span><span class="oth-ch">T</span><span class="oth-ch">H</span><span class="oth-ch">M</span><span class="oth-ch">A</span><span class="oth-ch">N</span><br /><span class="oth-ch">B</span><span class="oth-ch">I</span><span class="oth-ch">N</span><span class="oth-ch">&nbsp;</span><span class="oth-ch">I</span><span class="oth-ch">S</span><span class="oth-ch">M</span><span class="oth-ch">A</span><span class="oth-ch">I</span><span class="oth-ch">L</span></div>
-    <div id="oth-role">Pengerusi Persatuan Pengusaha<br />Harumanis Kedah</div>
-    <div id="oth-quote"><span class="oth-qw">“Mampu</span> <span class="oth-qw">beri</span><br /><span id="oth-hl-wrap"><span id="oth-hl"></span><span id="oth-hl-text"><span class="oth-qw">pulangan</span> <span class="oth-qw">berganda”</span></span></span></div>
+    <div id="oc-b">
+      <div id="oc-avatar"><img src="assets/images/othman_avatar.jpg" alt="Othman bin Ismail" /></div>
+      <div id="oc-hname">Othman bin Ismail</div>
+      <div id="oc-hrole">Pengerusi Persatuan Pengusaha Harumanis Kedah</div>
+      <div id="oc-t1">Pulangan</div>
+      <div id="oc-t2">berbanding tanaman padi</div>
+      <div id="oc-bl1" class="oc-blabel">Padi</div>
+      <div id="oc-bar1" class="oc-bar"></div>
+      <div id="oc-bl2" class="oc-blabel">Harumanis</div>
+      <div id="oc-bar2" class="oc-bar"></div>
+      <div id="oc-ber">berganda</div>
+      <svg id="oc-check" viewBox="0 0 52 52">
+        <circle cx="26" cy="26" r="24" fill="#8DB043" stroke="#1F2A1C" stroke-width="4" />
+        <path id="oc-tick" pathLength="1" d="M15 27 L 23 35 L 38 18" fill="none" stroke="#1F2A1C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div id="oc-l1">Permintaan dari seluruh Malaysia —</div>
+      <div id="oc-l2"><span id="oc-l2w"><span id="oc-hl2"></span><span id="oc-l2t">buah tak mencukupi.</span></span></div>
+    </div>
   </div>
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      const B = 60 / 112;
-      // Card arrives from the right (whip continuation), sharpening.
-      tl.fromTo("#oth-card", { x: 380, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, 0);
-      // Name: letter by letter on beat 1, then held dead still.
-      tl.fromTo("#oth-accent", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, B * 1 - 0.1);
-      tl.fromTo("#oth-name .oth-ch", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out", stagger: 0.035 }, B * 1);
-      tl.fromTo("#oth-role", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, B * 2);
-      // Quote: one second after the name (beat 3), word by word, then the highlighter sweep.
-      tl.fromTo("#oth-quote .oth-qw", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, B * 3);
-      tl.fromTo("#oth-hl", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, B * 3 + 0.4);
-      // Exit before the drop: blur swap, the ground holds.
-      tl.to(["#oth-card", "#oth-accent", "#oth-name", "#oth-role", "#oth-quote"], { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power2.in", stagger: 0.02 }, 8.3);
+      // ---- Phase A (15.033 - 18.55) ----
+      tl.fromTo("#oc-card", { scale: 1.08, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 0);
+      tl.fromTo("#oc-kb", { scale: 1.0 }, { scale: 1.07, duration: 3.6, ease: "power1.inOut" }, 0);
+      tl.fromTo("#oc-tag", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 0.3);
+      // Name types on the reference's key ticks (15.25 - 15.8).
+      tl.fromTo("#oc-accent", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 0.15);
+      tl.fromTo("#oc-name .oc-ch", { opacity: 0, y: 24, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.24, ease: "expo.out", stagger: 0.03 }, 0.22);
+      tl.fromTo("#oc-role", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.97);
+      // Quote card pops (16.62), ≈1 s after the name lands; highlight on 16.97; stack on 17.37 / 17.53.
+      tl.fromTo("#oc-q", { scale: 0.82, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, 1.59);
+      tl.fromTo("#oc-qtext .oc-qw", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.12, ease: "power4.out", stagger: 0.05 }, 1.66);
+      tl.fromTo("#oc-hl", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, 1.94);
+      tl.fromTo("#oc-g1", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 2.34);
+      tl.fromTo("#oc-g2", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "power2.out" }, 2.5);
+      // ---- Click (18.55): the portrait is carried into the avatar ----
+      const C = 3.517;
+      tl.to(["#oc-card", "#oc-q", "#oc-g1", "#oc-g2"], { x: -369, y: -220, scale: 0.17, opacity: 0, duration: 0.3, ease: "power3.inOut" }, C);
+      tl.to(["#oc-accent", "#oc-name", "#oc-role"], { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power2.in" }, C);
+      tl.fromTo("#oc-avatar", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, C + 0.2);
+      tl.fromTo(["#oc-hname", "#oc-hrole"], { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out", stagger: 0.06 }, C + 0.28);
+      tl.fromTo("#oc-t1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, C + 0.2);
+      tl.fromTo("#oc-t2", { opacity: 0, x: 100, filter: "blur(12px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.22, ease: "expo.out" }, C + 0.3);
+      // Bars grow on the reference's progress sweep (18.9 - 19.6).
+      tl.fromTo(["#oc-bl1", "#oc-bl2"], { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power2.out", stagger: 0.08 }, 3.82);
+      tl.fromTo("#oc-bar1", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, 3.87);
+      tl.fromTo("#oc-bar2", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 3.97);
+      tl.fromTo("#oc-ber", { opacity: 0, y: 16, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 4.58);
+      // 20.1 check, 20.5 line, 21.33 highlight on the strong hit.
+      tl.fromTo("#oc-check", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.25, ease: "back.out(2)" }, 5.07);
+      tl.fromTo("#oc-tick", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.2, ease: "power2.out" }, 5.12);
+      tl.fromTo("#oc-l1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, 5.1);
+      tl.fromTo("#oc-l2", { opacity: 0, x: 100, filter: "blur(12px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.24, ease: "expo.out" }, 5.47);
+      tl.fromTo("#oc-hl2", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "power2.inOut" }, 6.25);
+      tl.to("#oc-b", { opacity: 0, filter: "blur(8px)", duration: 0.12, ease: "power2.in" }, 6.86);
       window.__timelines["othman"] = tl;
     })();
   </script>
