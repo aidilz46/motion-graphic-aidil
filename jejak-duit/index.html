@@ -193,6 +193,7 @@ dialog.sheet::backdrop{background:rgba(20,12,25,.55)}
 .quick{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
 .quick button{min-height:40px;border-radius:20px;font-size:14px;padding:0 14px}
 .fl{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:16px 0 8px}
+.flrow{display:flex;align-items:end;justify-content:space-between;gap:8px}.flrow .fl{margin-bottom:8px}.flact{display:flex;gap:4px;margin-bottom:2px}.flact button{min-height:40px;padding:0 12px;font-size:14px;background:transparent;color:var(--save)}:root[data-ui=dark] .flact button{color:#b9abf5}
 .ddbtn{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);padding:6px 14px 6px 6px;min-height:58px;font-weight:600}
 .ddbtn .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ddbtn .chev{width:20px;height:20px;flex:none;color:var(--mute);transition:transform .2s}
@@ -364,7 +365,7 @@ dialog.sheet::backdrop{background:rgba(20,12,25,.55)}
   </div>
   <div class="amt" id="amtw"><span>RM</span><input id="famt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" aria-label="Jumlah dalam ringgit"></div>
   <div class="quick" id="quick"><button type="button" data-q="5">+5</button><button type="button" data-q="10">+10</button><button type="button" data-q="50">+50</button><button type="button" data-q="100">+100</button></div>
-  <span class="fl" id="fcatl">Kategori</span>
+  <div class="flrow"><span class="fl" id="fcatl">Kategori</span><span class="flact"><button type="button" id="fcedit">Ubah</button><button type="button" id="fcnew">+ Baru</button></span></div>
   <div class="dd">
     <button type="button" id="fcat" class="ddbtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fcatl fcat"></button>
     <div id="fcatlist" class="ddlist" role="listbox" aria-labelledby="fcatl" hidden></div>
@@ -880,8 +881,7 @@ function saveCat(){
   if(E.type==='out'){c.kind=$('ckind').value==='need'?'need':'want';const b=n($('cbud').value);if(b)c.budget=b}
   if(E.type==='save'){const g=n($('cgoal').value);if(g)c.goal=g;if(/^\d{4}-\d{2}$/.test($('cdate').value))c.due=$('cdate').value;const s=n($('cstart').value);if(s)c.start=s;if($('cem').checked){c.emerg=true;S.cats.forEach(x=>{if(x.type==='save'&&x.id!==c.id)delete x.emerg})}}
   const i=S.cats.findIndex(x=>x.id===c.id);if(i>=0)S.cats[i]=c;else S.cats.push(c);
-  putCats();$('csheet').close();K=c.type;render();toast(E.isNew?'Ditambah.':'Dikemas kini.');
-  if(fromDD){F.cat=c.id;openSheet(true)}
+  if(fromDD)F.cat=c.id;putCats();K=c.type;render();$('csheet').close();toast(E.isNew?'Ditambah.':'Dikemas kini.');
 }
 function delCat(){
   let cnt=0;for(const m in S.months)cnt+=S.months[m].filter(x=>x.cat===E.id).length;
@@ -956,7 +956,10 @@ $('csw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('csw').addEventListener('input',e=>{if(e.target.id==='ccolor'){E.color=e.target.value;$('dprev').style.setProperty('--c',e.target.value);for(const b of $('csw').querySelectorAll('button'))b.setAttribute('aria-pressed','false')}});
 $('cimg').onchange=e=>{readImg(e.target.files[0]);e.target.value=''};
 $('cimgx').onclick=()=>{delete E.img;dPrev()};
-$('csave').onclick=saveCat;$('cdel').onclick=delCat;
+$('csave').onclick=saveCat;
+$('csheet').addEventListener('close',()=>{if(fromDD){fromDD=false;openSheet(true)}});
+$('fcedit').onclick=()=>{if(F.cat)openCat(F.type,F.cat,true)};
+$('fcnew').onclick=()=>openCat(F.type,null,true);$('cdel').onclick=delCat;
 $('cname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveCat()}});
 
 const cro=new ResizeObserver(()=>drawChart());cro.observe($('cbox'));
