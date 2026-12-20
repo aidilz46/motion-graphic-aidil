@@ -697,9 +697,9 @@ function drawChart(){
   }
   const L=36,Rr=2,T=12,B=28,pw=W-L-Rr,ph=H-T-B;
   let max=1,min=0,top5=[];
-  if(C==='flow')max=Math.max(1,...ms.flatMap(m=>[tot(m,'in'),tot(m,'out'),Math.max(0,tot(m,'save'))]));
-  else if(C==='net'){const v=ms.map(netOf);max=Math.max(0,...v);min=Math.min(0,...v);if(max===min)max=1}
-  else{const t={};for(const m of ms)for(const[k,v]of Object.entries(byCat(m,'out')))t[k]=(t[k]||0)+v;top5=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>e[0]);max=Math.max(1,...ms.map(m=>tot(m,'out')))}
+  if(C==='flow')max=Math.max(100,...ms.flatMap(m=>[tot(m,'in'),tot(m,'out'),Math.max(0,tot(m,'save'))]));
+  else if(C==='net'){const v=ms.map(netOf);max=Math.max(0,...v);min=Math.min(0,...v);if(max-min<100)max=min+100}
+  else{const t={};for(const m of ms)for(const[k,v]of Object.entries(byCat(m,'out')))t[k]=(t[k]||0)+v;top5=Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,4).map(e=>e[0]);max=Math.max(100,...ms.map(m=>tot(m,'out')))}
   const st=niceStep((max-min)/3),hi=Math.ceil(max/st)*st,lo=Math.floor(min/st)*st;
   const y=v=>T+ph*(hi-v)/((hi-lo)||1),bw=pw/n,cx=i=>L+bw*(i+.5),si=ms.indexOf(sel);
   g+=`<rect x="${L+bw*si+2}" y="${T-6}" width="${bw-4}" height="${ph+B+2}" rx="12" fill="var(--card2)"/>`;
