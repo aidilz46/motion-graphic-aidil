@@ -6,6 +6,14 @@
 <title>Jejak duit</title>
 <meta name="claude:search" content="Aplikasi kewangan peribadi gaya telefon untuk merekod pendapatan, perbelanjaan dan simpanan ke dalam tabung. Tambah rekod dari butang tambah, pilih kategori dari senarai jatuh bawah, lihat carta bulanan yang boleh ditukar jenisnya, dan baca nasihat kewangan automatik. Setiap kategori boleh diberi logo, warna atau gambar sendiri, dengan mod cerah dan gelap. Seperti aplikasi bajet, buku tunai atau penjejak perbelanjaan.">
 <script>try{const p=localStorage.getItem('jejak-duit-mode'),r=document.documentElement;r.dataset.ui=p==='light'||p==='dark'?p:(r.dataset.theme==='dark'||r.dataset.theme==='light'?r.dataset.theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){document.documentElement.dataset.ui='light'}</script>
+<meta name="theme-color" content="#f4f1f7" id="themecolor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jejak duit">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -612,6 +620,7 @@ function applyMode(){const p=getPref(),r=document.documentElement,t=r.dataset.th
   r.dataset.ui=p!=='auto'?p:(t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
   const d=r.dataset.ui==='dark';$('mode').innerHTML=svg(d?U.sun:U.dark);$('mode').setAttribute('aria-label',d?'Tukar ke mod cerah':'Tukar ke mod gelap');
   for(const b of $('mseg').children)b.setAttribute('aria-pressed',b.dataset.m===p);
+  const tc=$('themecolor');if(tc)tc.content=d?'#140c19':'#f4f1f7';
   if(S)drawChart()}
 function setPref(p){try{p==='auto'?localStorage.removeItem(MKEY):localStorage.setItem(MKEY,p)}catch(e){}applyMode()}
 new MutationObserver(applyMode).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -992,6 +1001,9 @@ if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
     $('askc').disabled=false;
   };
 }catch(e){}})();
+
+/* ---------- offline support when hosted on its own site ---------- */
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* ---------- private cloud storage when available ---------- */
 (async()=>{try{
