@@ -110,7 +110,7 @@ th{color:var(--mute);font-weight:600}
 .tx small{display:block;color:var(--mute);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tx .a{font-weight:700;white-space:nowrap;text-align:right;font-size:15.5px}
 .tx .a small{text-align:right;font-weight:500}
-.a.in{color:var(--good)}.a.sv{color:var(--save)}
+.a.in{color:var(--good)}.a.sv{color:var(--save)}.a.old{color:var(--mute)}
 :root[data-ui=dark] .a.sv{color:#b9abf5}
 ul.list{list-style:none;margin:0;padding:0}
 .day{display:flex;justify-content:space-between;color:var(--mute);font-size:13.5px;font-weight:600;padding:14px 0 4px;border-top:1px solid var(--line);margin-top:6px}
@@ -236,6 +236,7 @@ dialog.sheet::backdrop{background:rgba(20,12,25,.55)}
 .upl input{position:absolute;opacity:0;width:1px;height:1px}
 .upl button{background:transparent;color:var(--bad)}
 .ck{display:flex;gap:10px;align-items:center;font-size:15px;margin-top:14px;font-weight:500}
+.oldck{align-items:flex-start;background:var(--card2);border-radius:14px;padding:12px 14px;cursor:pointer}.oldck b{display:block;font-weight:700}.oldck small{display:block;color:var(--mute);font-size:13.5px;line-height:1.45;margin-top:2px}.oldck input{margin-top:1px}
 .ck input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--save)}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
 #csheet:not([data-t=out]) .o-out,#csheet:not([data-t=save]) .o-save{display:none}
@@ -319,6 +320,7 @@ dialog.sheet::backdrop{background:rgba(20,12,25,.55)}
   <!-- TABUNG -->
   <section class="view" id="v-tabung" hidden>
     <div class="tot"><p>Jumlah semua tabung</p><b id="tabsum">RM 0</b><small id="tabsub"></small></div>
+    <p class="note" style="margin:12px 2px 0">Ada simpanan lama (cth ASB)? Tekan <b>+ Masuk</b> dan tandakan <b>Simpanan sedia ada</b>. Ia tak akan ditolak dari baki bulan ini.</p>
     <div id="tabs"></div>
     <button class="addrow" id="addtab">+ Tabung baru</button>
   </section>
@@ -384,6 +386,7 @@ dialog.sheet::backdrop{background:rgba(20,12,25,.55)}
       <button type="button" data-d="1" style="--c:var(--save)" aria-pressed="true">Masuk tabung</button>
       <button type="button" data-d="-1" style="--c:var(--mute)" aria-pressed="false">Keluar tabung</button>
     </div>
+    <label class="ck oldck" id="foldw"><input type="checkbox" id="fold"><span><b>Simpanan sedia ada</b><small>Duit yang memang dah ada dalam tabung sebelum ini. Ia tambah baki tabung, tapi tak ditolak dari baki bulan ini.</small></span></label>
   </div>
   <span class="fl">Tarikh</span>
   <div class="dates" id="fdates"><button type="button" data-dd="0">Hari ini</button><button type="button" data-dd="1">Semalam</button><input id="fdate" type="date" aria-label="Tarikh"></div>
@@ -598,16 +601,16 @@ function putCats(){if(mode==='db')queue('cats',()=>db.doc(base+'/cats').set({lis
 const catById=id=>S.cats.find(c=>c.id===id);
 const catsOf=t=>S.cats.filter(c=>c.type===t);
 const txOf=m=>S.months[m]||[];
-const tot=(m,t)=>txOf(m).reduce((a,x)=>x.t===t?a+x.amt:a,0);
+const tot=(m,t)=>txOf(m).reduce((a,x)=>x.t===t&&!x.old?a+x.amt:a,0);
 const netOf=m=>tot(m,'in')-tot(m,'out')-tot(m,'save');
-const byCat=(m,t)=>{const o={};for(const x of txOf(m))if(x.t===t)o[x.cat]=(o[x.cat]||0)+x.amt;return o};
+const byCat=(m,t)=>{const o={};for(const x of txOf(m))if(x.t===t&&!x.old)o[x.cat]=(o[x.cat]||0)+x.amt;return o};
 const tabBal=id=>{const c=catById(id);let b=+(c&&c.start)||0;for(const m in S.months)for(const x of S.months[m])if(x.t==='save'&&x.cat===id)b+=x.amt;return b};
 const prevAvg=(m,f,n=3)=>{const v=[];for(let i=1;i<=n;i++){const k=mAdd(m,-i);if(txOf(k).length)v.push(f(k))}return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
 const TN={in:'Pendapatan',out:'Belanja',save:'Simpanan'};
 
 /* ---------- UI state ---------- */
 let sel=curM(),C='flow',K='out',V='utama',LF='all';
-const F={type:'out',cat:'makan',dir:1,edit:null};
+const F={type:'out',cat:'makan',dir:1,old:false,edit:null};
 let lastDel=null;
 
 /* ---------- toast ---------- */
@@ -659,8 +662,8 @@ function renderHome(){
 const emptyMsg=m=>`<li class="empty">${svg(U.empty,1.6)}${esc(m)}</li>`;
 function txRow(x,withDate){
   const c=catById(x.cat),[,mo,da]=x.date.split('-').map(Number);
-  const cls=x.t==='in'?'in':x.t==='save'?'sv':'',sign=x.t==='in'?'+':x.t==='out'?'−':(x.amt<0?'−':'+');
-  const sub=[withDate?da+' '+MS[mo-1]:'',x.note||(x.t==='save'?(x.amt<0?'Keluar tabung':'Masuk tabung'):TN[x.t])].filter(Boolean).join(' · ');
+  const cls=x.old?'old':x.t==='in'?'in':x.t==='save'?'sv':'',sign=x.t==='in'?'+':x.t==='out'?'−':(x.amt<0?'−':'+');
+  const sub=[withDate?da+' '+MS[mo-1]:'',x.old?'Simpanan sedia ada':'',x.note||(x.t==='save'?(x.old?'':x.amt<0?'Keluar tabung':'Masuk tabung'):TN[x.t])].filter(Boolean).join(' · ');
   return`<li class="tx" tabindex="0" role="button" data-m="${esc(x.date.slice(0,7))}" data-id="${esc(x.id)}">${tile(c)}<span><b>${esc(c?c.name:'Tanpa kategori')}</b><small>${esc(sub)}</small></span><span class="a ${cls}">${sign}${esc(fmt(Math.abs(x.amt)))}</span></li>`;
 }
 
@@ -746,11 +749,11 @@ function renderList(){
   const rs=rowsFor();
   for(const b of $('lf').children)b.setAttribute('aria-pressed',b.dataset.f===LF);
   $('lsum').textContent=rs.length+' rekod';
-  const tin=rs.reduce((a,x)=>x.t==='in'?a+x.amt:a,0),tout=rs.reduce((a,x)=>x.t!=='in'?a+x.amt:a,0);
+  const tin=rs.reduce((a,x)=>x.t==='in'?a+x.amt:a,0),tout=rs.reduce((a,x)=>x.t!=='in'&&!x.old?a+x.amt:a,0);
   $('lnet').textContent=`Masuk ${fmt0(tin)} · Keluar ${fmt0(tout)}`;
   if(!rs.length){$('txl').innerHTML=emptyMsg(txOf(sel).length?'Tiada rekod sepadan dengan carian.':'Belum ada rekod untuk '+mName(sel)+'.');return}
   let h='',d='';
-  for(const x of rs){if(x.date!==d){d=x.date;const[yy,mo,da]=d.split('-').map(Number),day=rs.filter(r=>r.date===d).reduce((a,r)=>a+(r.t==='in'?r.amt:-r.amt),0);
+  for(const x of rs){if(x.date!==d){d=x.date;const[yy,mo,da]=d.split('-').map(Number),day=rs.filter(r=>r.date===d).reduce((a,r)=>a+(r.old?0:r.t==='in'?r.amt:-r.amt),0);
     h+=`<li class="day"><span>${d===todayStr()?'Hari ini':DW[new Date(yy,mo-1,da).getDay()]+', '+da+' '+MS[mo-1]}</span><span>${day>=0?'+':''}${esc(fmt(day))}</span></li>`}
     h+=txRow(x,false)}
   $('txl').innerHTML=h;
@@ -830,6 +833,7 @@ function syncForm(){
   for(const b of $('fdir').children)b.setAttribute('aria-pressed',+b.dataset.d===F.dir);
   $('amtw').style.setProperty('--c',`var(--${F.type})`);
   $('fdirw').hidden=F.type!=='save';
+  if(F.dir!==1)F.old=false;$('foldw').hidden=F.dir!==1;$('fold').checked=!!F.old;
   if(!catById(F.cat)||catById(F.cat).type!==F.type)F.cat=(catsOf(F.type)[0]||{}).id||null;
   catLabel();syncDates();
   $('ftitle').textContent=F.edit?'Ubah rekod':'Rekod baru';
@@ -839,7 +843,7 @@ function syncForm(){
 function syncDates(){const v=$('fdate').value,y=new Date();y.setDate(y.getDate()-1);for(const b of $('fdates').querySelectorAll('button'))b.setAttribute('aria-pressed',v===(b.dataset.dd==='0'?todayStr():dstr(y)))}
 function openSheet(edit){
   closeDD();
-  if(!edit){F.edit=null;$('famt').value='';$('fnote').value='';$('fdate').value=sel===curM()?todayStr():sel+'-01'}
+  if(!edit){F.edit=null;F.old=false;$('famt').value='';$('fnote').value='';$('fdate').value=sel===curM()?todayStr():sel+'-01'}
   syncForm();$('sheet').showModal();
   if(!edit)setTimeout(()=>$('famt').focus(),60);
 }
@@ -851,12 +855,13 @@ function submit(e){
   if(!F.cat){toast('Pilih kategori dahulu.');return}
   const date=/^\d{4}-\d{2}-\d{2}$/.test($('fdate').value)?$('fdate').value:todayStr(),m=date.slice(0,7);
   const tx={id:F.edit?F.edit.id:uid(),t:F.type,cat:F.cat,amt:r2(F.type==='save'?amt*F.dir:amt),date,note:$('fnote').value.trim().slice(0,120),ts:F.edit?F.edit.ts:Date.now()};
+  if(F.type==='save'&&F.dir===1&&F.old)tx.old=true;
   if(F.edit){const o=F.edit.m;S.months[o]=txOf(o).filter(x=>x.id!==tx.id);if(o!==m)putMonth(o)}
   (S.months[m]=S.months[m]||[]).push(tx);putMonth(m);
   const was=!!F.edit;F.edit=null;$('sheet').close();sel=m;render();
-  toast(was?'Rekod dikemas kini.':`${TN[tx.t]} ${fmt(Math.abs(tx.amt))} direkod.`);
+  toast(was?'Rekod dikemas kini.':tx.old?`Simpanan sedia ada ${fmt(tx.amt)} ditambah ke tabung.`:`${TN[tx.t]} ${fmt(Math.abs(tx.amt))} direkod.`);
 }
-function editTx(m,id){const x=txOf(m).find(t=>t.id===id);if(!x)return;F.type=x.t;F.cat=x.cat;F.dir=x.amt<0?-1:1;F.edit={m,id,ts:x.ts};$('famt').value=Math.abs(x.amt);$('fdate').value=x.date;$('fnote').value=x.note||'';openSheet(true)}
+function editTx(m,id){const x=txOf(m).find(t=>t.id===id);if(!x)return;F.type=x.t;F.cat=x.cat;F.dir=x.amt<0?-1:1;F.old=!!x.old;F.edit={m,id,ts:x.ts};$('famt').value=Math.abs(x.amt);$('fdate').value=x.date;$('fnote').value=x.note||'';openSheet(true)}
 function delTx(){if(!F.edit)return;const{m,id}=F.edit,x=txOf(m).find(t=>t.id===id);if(!x)return;S.months[m]=txOf(m).filter(t=>t.id!==id);putMonth(m);lastDel={m,x};F.edit=null;$('sheet').close();render();toast('Rekod dipadam.',true)}
 
 /* ---------- category sheet ---------- */
@@ -935,6 +940,7 @@ for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>$(b.datas
 for(const d of[$('sheet'),$('csheet')])d.addEventListener('click',e=>{if(e.target===d)d.close()});
 $('ftype').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.type=b.dataset.t;closeDD();syncForm()};
 $('fdir').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.dir=+b.dataset.d;syncForm()};
+$('fold').onchange=e=>{F.old=e.target.checked};
 $('quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('famt').value=r2((parseFloat($('famt').value)||0)+ +b.dataset.q)};
 $('fdates').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=new Date();d.setDate(d.getDate()-+b.dataset.dd);$('fdate').value=dstr(d);syncDates()};
 $('fdate').oninput=syncDates;
@@ -978,12 +984,12 @@ addEventListener('claude:export',e=>e.detail.setRows('#txl',rowsFor().map(x=>({T
 function start(d){
   d=d||{};
   if(d.sel)sel=d.sel;
-  if(d.f){Object.assign(F,{type:d.f.type||F.type,cat:d.f.cat||F.cat,dir:d.f.dir||1});$('famt').value=d.f.amt||'';$('fnote').value=d.f.note||'';$('fdate').value=d.f.date||todayStr()}
+  if(d.f){Object.assign(F,{type:d.f.type||F.type,cat:d.f.cat||F.cat,dir:d.f.dir||1,old:!!d.f.old});$('famt').value=d.f.amt||'';$('fnote').value=d.f.note||'';$('fdate').value=d.f.date||todayStr()}
   else $('fdate').value=todayStr();
   applyMode();route();syncForm();render();
 }
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>({sel,f:{type:F.type,cat:F.cat,dir:F.dir,amt:$('famt').value,note:$('fnote').value,date:$('fdate').value}}));
+if(hot&&hot.snapshot)hot.snapshot(()=>({sel,f:{type:F.type,cat:F.cat,dir:F.dir,old:F.old,amt:$('famt').value,note:$('fnote').value,date:$('fdate').value}}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 
 /* ---------- Claude advice (only where the page may ask Claude) ---------- */
